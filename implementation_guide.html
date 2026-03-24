@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Implementation Guide — Top 3 AI Business Ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c1: #0f2027;
+    --c2: #1a3a4a;
+    --accent1: #00c9a7;
+    --accent2: #f0a500;
+    --accent3: #e05a5a;
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --border: #e2e0da;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Fraunces', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); font-family: var(--sans); color: var(--c1); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--c1); border-bottom: 1px solid #1e3a4a;
+    padding: 0 2rem; display: flex; align-items: center; gap: 2rem; height: 56px;
+  }
+  .nav-logo { font-family: var(--mono); font-size: 12px; color: var(--accent1); letter-spacing: .08em; white-space: nowrap; }
+  .nav-links { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; color: #9ca3af; text-decoration: none;
+    padding: 6px 12px; border-radius: 6px; white-space: nowrap; transition: all .15s;
+  }
+  .nav-links a:hover { color: #fff; background: #1e3a4a; }
+  .nav-links a.active { color: var(--accent1); }
+
+  /* HERO */
+  .hero {
+    background: var(--c1);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, #00c9a722 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, #f0a50015 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .15em;
+    color: var(--accent1); text-transform: uppercase; margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700; color: #fff; line-height: 1.1;
+    margin-bottom: 1.5rem; position: relative;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent1); }
+  .hero-sub {
+    font-size: 15px; color: #9ca3af; max-width: 620px; margin: 0 auto 2.5rem;
+    position: relative; line-height: 1.8;
+  }
+  .hero-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .hero-pill {
+    font-size: 12px; font-weight: 500; padding: 6px 16px;
+    border-radius: 20px; border: 1px solid #ffffff22; color: #d1d5db;
+    font-family: var(--mono);
+  }
+
+  /* LAYOUT */
+  .container { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
+  .section { padding: 4rem 0 2rem; }
+  .section-header { margin-bottom: 2.5rem; }
+  .section-num { font-family: var(--mono); font-size: 11px; color: var(--accent1); letter-spacing: .1em; margin-bottom: .5rem; }
+  .section-title { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1.2; color: var(--c1); }
+  .section-sub { font-size: 14px; color: var(--muted); margin-top: .5rem; line-height: 1.7; max-width: 680px; }
+
+  /* IDEA HEADER BANDS */
+  .idea-band {
+    padding: 2.5rem 2rem; margin: 3rem 0 0; border-radius: 16px 16px 0 0;
+    position: relative; overflow: hidden;
+  }
+  .idea-band::after { content: ''; position: absolute; inset: 0; opacity: .06; background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, transparent 1px, transparent 12px); }
+  .idea-band-1 { background: linear-gradient(135deg, #0c3547 0%, #1a5276 100%); }
+  .idea-band-2 { background: linear-gradient(135deg, #1a3a1a 0%, #1e5f3a 100%); }
+  .idea-band-3 { background: linear-gradient(135deg, #3a2800 0%, #7a4f00 100%); }
+  .idea-band-rank { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; opacity: .7; color: #fff; margin-bottom: .75rem; }
+  .idea-band-title { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: .75rem; position: relative; z-index: 1; }
+  .idea-band-desc { font-size: 13px; color: rgba(255,255,255,.75); max-width: 680px; line-height: 1.75; position: relative; z-index: 1; }
+  .idea-band-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.25rem; position: relative; z-index: 1; }
+  .tag { font-family: var(--mono); font-size: 10px; padding: 3px 10px; border-radius: 20px; letter-spacing: .04em; }
+  .tag-green { background: #00c9a722; color: #00c9a7; border: 1px solid #00c9a755; }
+  .tag-amber { background: #f0a50022; color: #f0a500; border: 1px solid #f0a50055; }
+  .tag-red { background: #e05a5a22; color: #e05a5a; border: 1px solid #e05a5a55; }
+  .tag-white { background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.2); }
+
+  /* IDEA BODY */
+  .idea-body {
+    background: var(--card); border: 1px solid var(--border);
+    border-top: none; border-radius: 0 0 16px 16px;
+    margin-bottom: 4rem; overflow: hidden;
+  }
+
+  /* PHASE STEPS */
+  .phases { padding: 2rem; }
+  .phase { margin-bottom: 2rem; }
+  .phase-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 1rem 1.25rem; border-radius: 10px; margin-bottom: 1px;
+    cursor: pointer; user-select: none;
+  }
+  .phase-header-1 { background: #e8f4fd; }
+  .phase-header-2 { background: #e8f8f1; }
+  .phase-header-3 { background: #fef9e7; }
+  .phase-header-4 { background: #fdf2f2; }
+  .phase-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0; font-weight: 700; font-family: var(--mono);
+  }
+  .pi-1 { background: #1a5276; color: #fff; }
+  .pi-2 { background: #1e5f3a; color: #fff; }
+  .pi-3 { background: #d4a017; color: #fff; }
+  .pi-4 { background: #c0392b; color: #fff; }
+  .phase-meta { flex: 1; }
+  .phase-label { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .phase-name { font-size: 15px; font-weight: 600; color: var(--c1); margin-top: 1px; }
+  .phase-duration { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
+  .phase-body { padding: .25rem .5rem 0; }
+
+  /* STEP CARDS */
+  .steps-grid { display: flex; flex-direction: column; gap: 10px; margin-top: .75rem; }
+  .step-card {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 1rem 1.25rem; background: #fafaf8;
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--c1); color: #fff; font-family: var(--mono);
+    font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-size: 13px; font-weight: 600; color: var(--c1); margin-bottom: 4px; }
+  .step-desc { font-size: 12px; color: #374151; line-height: 1.65; }
+  .step-ai { margin-top: 8px; padding: 8px 10px; background: #f0fdf8; border: 1px solid #a7f3d0; border-radius: 6px; }
+  .step-ai-label { font-family: var(--mono); font-size: 9px; color: #059669; letter-spacing: .08em; margin-bottom: 3px; }
+  .step-ai-text { font-size: 11px; color: #065f46; line-height: 1.55; }
+  .step-tool { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .tool-badge {
+    font-family: var(--mono); font-size: 10px; padding: 2px 8px;
+    border-radius: 4px; border: 1px solid #d1d5db; color: #374151;
+    background: #fff;
+  }
+  .tool-badge.free { border-color: #6ee7b7; color: #065f46; background: #ecfdf5; }
+  .tool-badge.paid { border-color: #fcd34d; color: #92400e; background: #fffbeb; }
+
+  /* TOOLS TABLE */
+  .tools-section { padding: 0 2rem 2rem; }
+  .tools-title { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1rem; font-family: var(--mono); }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .tool-card {
+    padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: #fafaf8;
+  }
+  .tool-card-name { font-size: 13px; font-weight: 600; color: var(--c1); margin-bottom: 3px; }
+  .tool-card-role { font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+  .tool-card-price { font-family: var(--mono); font-size: 10px; }
+  .price-free { color: #059669; }
+  .price-paid { color: #92400e; }
+
+  /* TECH SPEC */
+  .spec-section { background: var(--c1); margin-top: 0; padding: 2rem; }
+  .spec-title { font-family: var(--mono); font-size: 11px; color: var(--accent1); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .spec-block { padding: 14px 16px; background: #ffffff0d; border: 1px solid #ffffff15; border-radius: 10px; }
+  .spec-block-title { font-family: var(--mono); font-size: 10px; color: #9ca3af; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  .spec-block-body { font-size: 12px; color: #d1d5db; line-height: 1.7; }
+  .spec-block-body code { font-family: var(--mono); font-size: 11px; background: #ffffff15; padding: 1px 5px; border-radius: 3px; color: var(--accent1); }
+  .spec-block-body ul { padding-left: 1rem; }
+  .spec-block-body li { margin-bottom: 3px; }
+  .spec-block-body strong { color: #fff; font-weight: 500; }
+  .spec-full { grid-column: 1 / -1; }
+  .spec-code {
+    font-family: var(--mono); font-size: 11px; background: #0a1a22;
+    border: 1px solid #ffffff15; border-radius: 8px; padding: 14px 16px;
+    color: #a3e4d7; line-height: 1.9; overflow-x: auto; margin-top: 6px;
+  }
+
+  /* AGENT DIAGRAM */
+  .agent-flow { padding: 1.5rem 2rem; background: #f9faf8; border-top: 1px solid var(--border); }
+  .agent-flow-title { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .flow-node {
+    padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 500;
+    font-family: var(--mono); white-space: nowrap;
+  }
+  .fn-input { background: #dbeafe; color: #1e40af; }
+  .fn-agent { background: #d1fae5; color: #065f46; }
+  .fn-human { background: #fef3c7; color: #92400e; }
+  .fn-output { background: #f3e8ff; color: #6b21a8; }
+  .fn-store { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .flow-arrow { color: var(--muted); font-size: 14px; font-weight: 300; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  /* SUMMARY BOX */
+  .summary-box {
+    background: var(--c1); color: #fff; border-radius: 16px;
+    padding: 3rem 2.5rem; margin: 3rem 0 4rem; position: relative; overflow: hidden;
+  }
+  .summary-box::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, #00c9a715 0%, transparent 70%);
+  }
+  .summary-box-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .summary-col-title { font-family: var(--mono); font-size: 10px; color: var(--accent1); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
+  .summary-item { font-size: 13px; color: #d1d5db; padding: 6px 0; border-bottom: 1px solid #ffffff10; line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    background: var(--c1); border-top: 1px solid #1e3a4a;
+    padding: 2rem; text-align: center;
+    font-family: var(--mono); font-size: 11px; color: #4b5563;
+  }
+
+  @media (max-width: 640px) {
+    .spec-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .idea-band-title { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AI VENTURES · GUIDE</div>
+  <div class="nav-links">
+    <a href="#idea1">01 Marine Cargo</a>
+    <a href="#idea2">02 Energy Optimizer</a>
+    <a href="#idea3">03 CSRD Platform</a>
+    <a href="#specs">Tech Specs</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Based on your diagnostic · Top 3 Tier-1 ideas</p>
+  <h1>From idea to <em>first paying pilot</em><br>in 8–12 weeks</h1>
+  <p class="hero-sub">A structured, step-by-step implementation guide for each idea — with AI agent workflows, recommended free/affordable tools, and developer-ready technical specifications.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">#1 Marine Cargo Claims AI</span>
+    <span class="hero-pill">#2 Energy Cost Optimizer</span>
+    <span class="hero-pill">#3 CSRD Reporting Platform</span>
+  </div>
+</div>
+
+<!-- ===================== IDEA 1 ===================== -->
+<div class="container">
+<div class="section" id="idea1">
+  <div class="section-header">
+    <div class="section-num">IDEA 01 OF 03</div>
+    <div class="section-title">Implementation Roadmap</div>
+  </div>
+</div>
+</div>
+
+<div class="container">
+  <div class="idea-band idea-band-1">
+    <div class="idea-band-rank">TIER 1 · RANK #1 · HIGHEST AGENTIC POTENTIAL (80–90%)</div>
+    <div class="idea-band-title">Marine Cargo Claims<br>Document Intelligence</div>
+    <div class="idea-band-desc">LLM pipeline that ingests unstructured marine cargo claim documents — bills of lading, survey reports, loss adjuster notes, phytosanitary certs — extracts structured data, flags coverage gaps, classifies liability, and drafts settlement recommendations. No hardware. No core decisioning. Human-in-the-loop throughout.</div>
+    <div class="idea-band-tags">
+      <span class="tag tag-green">Pure software</span>
+      <span class="tag tag-green">No hardware</span>
+      <span class="tag tag-amber">Sales cycle 6–12 wks</span>
+      <span class="tag tag-amber">Usage-based or SaaS</span>
+      <span class="tag tag-white">$3–$12k/mo per client</span>
+    </div>
+  </div>
+
+  <div class="idea-body">
+    <div class="phases">
+
+      <!-- PHASE 1 -->
+      <div class="phase">
+        <div class="phase-header phase-header-1">
+          <div class="phase-icon pi-1">1</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 1</div>
+            <div class="phase-name">Discovery & Data Acquisition</div>
+          </div>
+          <div class="phase-duration">Week 1–2</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Collect 20–30 real marine claim documents</div>
+                <div class="step-desc">Contact P&I clubs (steamship mutual, UK P&I), freight forwarders, or maritime law firms. Request anonymized/sanitized sample claims for "AI research." Standard practice — most will share if you frame it as academic research.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Claude or ChatGPT to draft your outreach email in 60 seconds. Prompt: "Write a professional research partnership email to a P&I club requesting 20 anonymized marine cargo claim documents for AI document extraction research."</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Claude.ai — free</span>
+                  <span class="tool-badge free">Gmail — free</span>
+                  <span class="tool-badge free">LinkedIn Sales Nav free trial</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Map the exact document types and fields per claim</div>
+                <div class="step-desc">For each document (BOL, survey report, loss adjuster note, cert of origin, commercial invoice), list every field you need to extract: claim value, cargo type, port of loading, port of discharge, cause of loss, liability party, coverage clause. This becomes your extraction schema.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Upload one sample document to Claude and ask: "Identify every data field in this document that would be relevant to a marine cargo insurance claim adjuster. Output as a JSON schema." Use the output as your extraction template.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Claude.ai — free</span>
+                  <span class="tool-badge free">Notion — free</span>
+                  <span class="tool-badge free">Airtable free tier</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Map target buyers: 10 MGAs and Lloyd's syndicates</div>
+                <div class="step-desc">Use Lloyd's Market Association member directory (public) and IUMI member list. Find LinkedIn profiles of Claims Managers or Operations Directors. Create a simple tracking sheet: name, company, size, contact status.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Clay (free trial) or Phantom Buster to auto-enrich a list of 20 companies with LinkedIn contact data, company size, and recent news. Saves 3–4 hours of manual research.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Clay — free trial</span>
+                  <span class="tool-badge free">Apollo.io — free tier</span>
+                  <span class="tool-badge free">Google Sheets</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase">
+        <div class="phase-header phase-header-2">
+          <div class="phase-icon pi-2">2</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 2</div>
+            <div class="phase-name">Build the MVP Demo (No product yet)</div>
+          </div>
+          <div class="phase-duration">Week 3–5</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Build the document extraction pipeline</div>
+                <div class="step-desc">PDF → text extraction → LLM structured extraction → JSON output. Use Python + PyMuPDF for PDF parsing, Claude API or GPT-4 for extraction with your schema as a system prompt. Build a simple FastAPI endpoint that accepts a PDF and returns JSON.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Cursor IDE (free) to generate the entire pipeline from a single prompt: "Build a Python FastAPI endpoint that accepts a PDF upload, extracts text with PyMuPDF, sends it to the Anthropic API with this system prompt [paste schema], and returns structured JSON." Expect working code in under 10 minutes.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Cursor IDE — free</span>
+                  <span class="tool-badge free">Python — free</span>
+                  <span class="tool-badge free">PyMuPDF — free</span>
+                  <span class="tool-badge paid">Claude API — ~$5/mo dev</span>
+                  <span class="tool-badge free">FastAPI — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <div class="step-title">Build a simple demo UI — not a full product</div>
+                <div class="step-desc">A single web page: drag-and-drop PDF upload → shows extracted fields in a clean table → shows a draft settlement recommendation paragraph → shows a coverage gap warning if detected. This is your demo, not your product.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use v0.dev (Vercel, free) to generate the UI from a text description in 2 minutes. Prompt: "Marine cargo claims triage dashboard. Left: PDF upload area. Right: extracted fields table with confidence scores. Below: draft settlement paragraph. Red banner if coverage gap detected." Export the code and connect to your FastAPI backend.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">v0.dev — free</span>
+                  <span class="tool-badge free">Vercel hosting — free</span>
+                  <span class="tool-badge free">Railway.app — free tier</span>
+                  <span class="tool-badge free">Supabase — free tier</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">6</div>
+              <div class="step-content">
+                <div class="step-title">Test on your 20–30 real documents. Fix the failures.</div>
+                <div class="step-desc">Run every sample document through your pipeline. Log where extraction fails or hallucinates. Improve the system prompt. Add document-type detection (BOL vs survey report vs loss adjuster note) so you use a different extraction prompt per type. Aim for 80%+ field accuracy before showing anyone.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use LangSmith (free tier) to log every extraction run with inputs, outputs, and accuracy scores. When failures cluster around a document type, paste the failures into Claude and ask: "Why is the extraction failing here? How should I rewrite the system prompt to handle this?" Let the model debug itself.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">LangSmith — free tier</span>
+                  <span class="tool-badge free">Weights & Biases — free</span>
+                  <span class="tool-badge free">Pytest — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase">
+        <div class="phase-header phase-header-3">
+          <div class="phase-icon pi-3">3</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 3</div>
+            <div class="phase-name">First Customers & Paid Pilot</div>
+          </div>
+          <div class="phase-duration">Week 6–9</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">7</div>
+              <div class="step-content">
+                <div class="step-title">Show the demo — not a deck — to 5 claims managers</div>
+                <div class="step-desc">Book 30-min calls. Upload one of their actual documents live in the call. Show the extracted fields in real time. Ask: "Is this output useful? What's wrong? What field is missing?" Every answer improves the product AND builds buy-in.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">After each call, paste your notes into Claude: "Summarize the 3 key objections and 3 key positive signals from this sales call. What should I improve in the demo for the next call?" Build a running objection log across all 5 calls to find the pattern.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Calendly — free</span>
+                  <span class="tool-badge free">Loom — free</span>
+                  <span class="tool-badge free">Otter.ai — free tier</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">8</div>
+              <div class="step-content">
+                <div class="step-title">Propose a paid 30-day pilot at $1,500–$3,000</div>
+                <div class="step-desc">Offer to process 50–100 of their real claims through your pipeline during the pilot. Deliver a structured extraction report + a "quality score" showing field accuracy. Charge a flat pilot fee — not a SaaS subscription yet. If they pay, you have validation. If they don't, the product isn't ready or the ICP is wrong.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Claude to generate a one-page pilot proposal PDF in minutes. Prompt: "Write a professional one-page pilot program proposal for a marine cargo insurer. Include: objective, process, deliverables, timeline, and price of $2,000 flat for 30 days." Export to PDF and send same day.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Notion — free</span>
+                  <span class="tool-badge free">Docusign free tier</span>
+                  <span class="tool-badge free">Stripe — free to set up</span>
+                  <span class="tool-badge free">Wave invoicing — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">9</div>
+              <div class="step-content">
+                <div class="step-title">Incorporate the company — only after first paid pilot</div>
+                <div class="step-desc">Register a BV (Netherlands) or SAS (Colombia) once a client has agreed to pay. Use an online registration service. Set up a business bank account. Keep it lean — 1–2 founders, no office, no hires yet.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Claude to draft your articles of incorporation template, shareholder agreement outline, and NDA for customer data. Not legal advice — but a solid first draft that costs €0 vs. €3,000 in lawyer fees for the first version.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge paid">Legalstart.nl — €150</span>
+                  <span class="tool-badge free">Mercury bank (US) or Bunq (EU)</span>
+                  <span class="tool-badge free">Notion — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase">
+        <div class="phase-header phase-header-4">
+          <div class="phase-icon pi-4">4</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 4</div>
+            <div class="phase-name">Productize & Scale</div>
+          </div>
+          <div class="phase-duration">Week 10–16</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">10</div>
+              <div class="step-content">
+                <div class="step-title">Build the multi-tenant SaaS platform</div>
+                <div class="step-desc">Auth system, document upload, extraction queue, results dashboard, user management, usage tracking for billing. Use a BaaS (backend-as-a-service) to avoid building infrastructure from scratch.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Cursor + Claude to scaffold the entire backend in days, not weeks. Prompt your AI coding agent with the full architecture spec (see Tech Spec below) and have it generate boilerplate for auth, DB schema, API routes, and the extraction worker.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Supabase — free tier</span>
+                  <span class="tool-badge free">Clerk auth — free tier</span>
+                  <span class="tool-badge paid">Railway.app — ~$5/mo</span>
+                  <span class="tool-badge free">Cursor IDE — free</span>
+                  <span class="tool-badge paid">Stripe — 2.9% + 30¢</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">11</div>
+              <div class="step-content">
+                <div class="step-title">Automate the full agent workflow</div>
+                <div class="step-desc">Build an automated pipeline: document ingested → classified by type → routed to type-specific extraction agent → results validated → human review flagged if confidence &lt;85% → draft settlement generated → output delivered to claims manager dashboard.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Build the orchestration layer with LangGraph (free, open source) or n8n (free self-hosted). Each node in the graph is an agent: classifier, extractor, validator, drafter. LangGraph handles state, retries, and human-in-the-loop checkpoints natively.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">LangGraph — free</span>
+                  <span class="tool-badge free">n8n — free self-hosted</span>
+                  <span class="tool-badge free">Celery + Redis — free</span>
+                  <span class="tool-badge paid">Anthropic API — usage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENT FLOW -->
+    <div class="agent-flow">
+      <div class="agent-flow-title">AI Agent workflow — Marine Cargo Claims</div>
+      <div class="flow-row">
+        <span class="flow-node fn-input">📄 PDF Upload</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Doc Classifier Agent</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Field Extractor Agent</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-store">🗃 Structured JSON</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-node fn-store">🗃 Structured JSON</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Coverage Gap Checker</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Settlement Drafter</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-human">👤 Human Review</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-output">✅ Final Report</span>
+      </div>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="tools-section">
+      <div class="tools-title">Recommended tools — Idea 1</div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-card-name">Cursor IDE</div>
+          <div class="tool-card-role">AI coding assistant — writes 70% of the boilerplate code from descriptions</div>
+          <div class="tool-card-price price-free">Free (base tier)</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">Claude API (Anthropic)</div>
+          <div class="tool-card-role">Core LLM for extraction, classification, draft generation</div>
+          <div class="tool-card-price price-paid">~$5–$30/mo dev usage</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">Supabase</div>
+          <div class="tool-card-role">Database + auth + storage. Replaces a full backend team</div>
+          <div class="tool-card-price price-free">Free tier (generous)</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">LangGraph</div>
+          <div class="tool-card-role">Multi-agent orchestration with state, retries, human-in-loop</div>
+          <div class="tool-card-price price-free">Free / open source</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">PyMuPDF</div>
+          <div class="tool-card-role">Fast PDF text extraction — handles scanned docs with OCR layer</div>
+          <div class="tool-card-price price-free">Free / open source</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">LangSmith</div>
+          <div class="tool-card-role">Log, trace, and evaluate every LLM call. Essential for debugging extractions</div>
+          <div class="tool-card-price price-free">Free tier (1k traces/mo)</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">v0.dev</div>
+          <div class="tool-card-role">Generate the entire frontend UI from a text description in minutes</div>
+          <div class="tool-card-price price-free">Free (limited generations)</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">Vercel</div>
+          <div class="tool-card-role">Frontend hosting — deploy in one click, free SSL, custom domain</div>
+          <div class="tool-card-price price-free">Free tier</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">Railway.app</div>
+          <div class="tool-card-role">Backend hosting for Python/FastAPI — simpler than AWS, free starter</div>
+          <div class="tool-card-price price-free">Free starter / $5/mo hobby</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">n8n</div>
+          <div class="tool-card-role">Workflow automation — connect doc ingestion, email alerts, Slack notifs</div>
+          <div class="tool-card-price price-free">Free self-hosted</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">Stripe</div>
+          <div class="tool-card-role">Usage-based billing — charge per claim processed automatically</div>
+          <div class="tool-card-price price-paid">2.9% + €0.30 per transaction</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-name">Otter.ai</div>
+          <div class="tool-card-role">Auto-transcribe sales calls — never lose a customer insight</div>
+          <div class="tool-card-price price-free">Free tier (300 min/mo)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECH SPEC -->
+    <div class="spec-section" id="spec1">
+      <div class="spec-title">Technical specification — for developers</div>
+      <div class="spec-grid">
+        <div class="spec-block">
+          <div class="spec-block-title">Architecture Overview</div>
+          <div class="spec-block-body">
+            <ul>
+              <li><strong>Frontend:</strong> Next.js 14 (App Router) + Tailwind CSS, hosted on Vercel</li>
+              <li><strong>Backend:</strong> Python FastAPI, hosted on Railway or Fly.io</li>
+              <li><strong>Database:</strong> Supabase (Postgres) — documents, extractions, users, usage</li>
+              <li><strong>Storage:</strong> Supabase Storage for raw PDFs (with encryption at rest)</li>
+              <li><strong>Queue:</strong> Celery + Redis (or Supabase Edge Functions for lighter load)</li>
+              <li><strong>Auth:</strong> Supabase Auth or Clerk (JWT, Google SSO)</li>
+              <li><strong>LLM:</strong> Anthropic Claude API (claude-sonnet-4-6) via official Python SDK</li>
+              <li><strong>Agent framework:</strong> LangGraph for multi-step agent orchestration</li>
+            </ul>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Core Data Models</div>
+          <div class="spec-block-body">
+            <div class="spec-code">-- Claims table
+claims (
+  id uuid PRIMARY KEY,
+  org_id uuid REFERENCES orgs,
+  status text, -- uploaded|processing|done|failed
+  doc_type text, -- BOL|survey|loss_adj|cert_origin
+  raw_pdf_url text,
+  extracted_json jsonb,
+  confidence_score float,
+  coverage_gap boolean,
+  settlement_draft text,
+  reviewer_id uuid,
+  created_at timestamptz
+)
+
+-- Extraction schema (JSON)
+{
+  claim_ref: string,
+  cargo_type: string,
+  claim_value: {amount, currency},
+  port_loading: string,
+  port_discharge: string,
+  cause_of_loss: string,
+  liability_party: string,
+  coverage_clause: string,
+  confidence: {field: score}
+}</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">LLM Extraction Pipeline</div>
+          <div class="spec-block-body">
+            <div class="spec-code"># 1. PDF → text
+text = pymupdf.open(pdf_path).get_text()
+
+# 2. Classify document type
+doc_type = classify_agent.run(text)
+
+# 3. Extract fields with type-specific prompt
+schema = SCHEMAS[doc_type]
+result = claude.messages.create(
+  model="claude-sonnet-4-6",
+  system=f"Extract fields per schema: {schema}
+           Return ONLY valid JSON.
+           Add confidence 0-1 per field.",
+  messages=[{"role":"user","content":text}]
+)
+
+# 4. Validate + flag gaps
+validated = validate_schema(result)
+gaps = coverage_checker.run(validated)
+
+# 5. Draft settlement
+if confidence_avg > 0.80:
+  draft = drafter_agent.run(validated)</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">API Endpoints</div>
+          <div class="spec-block-body">
+            <div class="spec-code">POST /api/claims/upload
+  → accepts: multipart/form-data (PDF)
+  → returns: {claim_id, status: "queued"}
+
+GET  /api/claims/{id}
+  → returns: full claim object + extraction
+
+POST /api/claims/{id}/review
+  → accepts: {approved: bool, corrections: {}}
+  → triggers: settlement draft generation
+
+GET  /api/claims?org_id=&status=&page=
+  → paginated claim list
+
+GET  /api/usage
+  → returns: monthly claim count + cost
+
+POST /api/webhooks/stripe
+  → handles subscription + usage billing</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Human-in-the-Loop Checkpoints</div>
+          <div class="spec-block-body">
+            <ul>
+              <li>Any field confidence &lt; 0.75 → flag for human review</li>
+              <li>Coverage gap detected → mandatory human approval before draft sent</li>
+              <li>Claim value &gt; $50,000 → always requires human review</li>
+              <li>Unknown document type → route to manual classification queue</li>
+              <li>Settlement draft → human must approve before delivery</li>
+            </ul>
+            <br>
+            <strong>Compliance note:</strong> Never position as automated decision-making. Always label outputs as "AI-assisted triage" in the UI. Add explicit disclaimer on all drafts.
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Security & Compliance</div>
+          <div class="spec-block-body">
+            <ul>
+              <li>All PDFs encrypted at rest (Supabase AES-256)</li>
+              <li>All API calls over TLS 1.3 only</li>
+              <li>Row-level security (RLS) in Supabase — orgs cannot see each other's data</li>
+              <li>Anthropic API: data not used for training (Enterprise tier or API)</li>
+              <li>GDPR: data processing agreement with customers required</li>
+              <li>Audit log: every extraction and review event logged with user + timestamp</li>
+              <li>Data retention: configurable per customer (default 90 days)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="spec-block spec-full">
+          <div class="spec-block-title">MVP Definition — Build this first, nothing else</div>
+          <div class="spec-block-body">
+            <strong>MVP scope (4–6 weeks dev time with 2 devs):</strong><br><br>
+            ✅ PDF upload for 3 document types: BOL, survey report, loss adjuster note<br>
+            ✅ Field extraction with confidence scores<br>
+            ✅ Coverage gap flag (rule-based: if key fields are null)<br>
+            ✅ Human review UI: approve/reject/correct fields<br>
+            ✅ Settlement draft generation (after human approval)<br>
+            ✅ Basic org management (1 org = 1 customer)<br>
+            ✅ Usage counter for billing<br><br>
+            ❌ NOT in MVP: multi-language, ERP integrations, bulk processing API, advanced analytics, mobile app, custom models
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== IDEA 2 ===================== -->
+<div class="container">
+  <div class="idea-band idea-band-2" id="idea2">
+    <div class="idea-band-rank">TIER 1 · RANK #2 · AGENTIC POTENTIAL 70–85%</div>
+    <div class="idea-band-title">AI Energy Cost Optimizer<br>for Industrial SMEs</div>
+    <div class="idea-band-desc">SaaS platform that connects to a factory's smart meter via API, forecasts consumption patterns, identifies waste windows, recommends load-shifting actions, and participates in demand response programs — reducing energy bills 15–30%. Start as a recommendation engine; automate control later.</div>
+    <div class="idea-band-tags">
+      <span class="tag tag-green">Pure software entry</span>
+      <span class="tag tag-green">No hardware needed</span>
+      <span class="tag tag-amber">EU smart meter API access</span>
+      <span class="tag tag-amber">SaaS + revenue share</span>
+      <span class="tag tag-white">€300–€900/mo + DR share</span>
+    </div>
+  </div>
+
+  <div class="idea-body">
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-header phase-header-1">
+          <div class="phase-icon pi-1">1</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 1</div>
+            <div class="phase-name">Get Real Energy Data & Identify Waste</div>
+          </div>
+          <div class="phase-duration">Week 1–2</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Obtain 12 months of hourly smart meter data from one factory</div>
+                <div class="step-desc">Ask any manufacturing contact for their hourly meter CSV export — freely available from their energy supplier's portal (Eneco, Vattenfall, Engie all provide this). This is non-sensitive operational data and most contacts will share it informally.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Upload the CSV to Claude and ask: "Identify the top 5 patterns of energy waste in this dataset. Highlight peak tariff windows where consumption is highest, anomalous spikes, and estimated annual overspend vs. optimal scheduling." Get your first insight report in 60 seconds.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Claude.ai — free</span>
+                  <span class="tool-badge free">Google Sheets — free</span>
+                  <span class="tool-badge free">Python + pandas — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Build a static "Energy Waste Report" — no product yet</div>
+                <div class="step-desc">Use Python (pandas + matplotlib) to produce a PDF report: hourly consumption heatmap, peak vs off-peak spend breakdown, top 3 waste windows with estimated annual savings, and a simple "what if you shifted these loads" simulation. This is your demo, not your product.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Cursor to generate the entire analysis script from a prompt. Use Claude to write the narrative sections of the PDF — turn numbers into plain English recommendations that a CFO can understand without an engineering degree.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Python + matplotlib — free</span>
+                  <span class="tool-badge free">ReportLab PDF — free</span>
+                  <span class="tool-badge free">Cursor IDE — free</span>
+                  <span class="tool-badge free">Plotly — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Register with your national grid's demand response program</div>
+                <div class="step-desc">Netherlands: TenneT FCR/aFRR aggregator registration. Germany: 50Hertz. Belgium: Elia. These programs pay industrial consumers to reduce load on request. As an aggregator, you collect a share of the payment. This is your second revenue stream — and it's available before you have a full product.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Ask Claude: "What are the steps to register as a demand response aggregator with TenneT in the Netherlands? What are the technical requirements, minimum capacity thresholds, and revenue share structures?" Get a structured to-do list for the regulatory process.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">TenneT developer portal — free</span>
+                  <span class="tool-badge free">ENTSO-E data API — free</span>
+                  <span class="tool-badge free">Claude.ai — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header phase-header-2">
+          <div class="phase-icon pi-2">2</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 2</div>
+            <div class="phase-name">Build the Recommendation Engine</div>
+          </div>
+          <div class="phase-duration">Week 3–6</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Connect to smart meter APIs</div>
+                <div class="step-desc">Most EU energy suppliers offer P1 meter APIs or ESMF data portals. Build OAuth-based connections to Eneco, Vattenfall, and Engie APIs. Fetch hourly consumption data automatically on a schedule. Store in time-series format.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Cursor to scaffold the API integration layer. Ask it to generate: "A Python module that connects to the Eneco smart meter API using OAuth2, fetches hourly consumption data for the last 30 days, and stores it in a Supabase time-series table." Repeat for each supplier.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Supabase — free tier</span>
+                  <span class="tool-badge free">Eneco P1 API — free</span>
+                  <span class="tool-badge free">Python httpx — free</span>
+                  <span class="tool-badge paid">TimescaleDB — free tier</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <div class="step-title">Build the forecasting and anomaly detection models</div>
+                <div class="step-desc">Use Prophet (Facebook, open source) for consumption forecasting. Use simple statistical anomaly detection (Z-score or IsolationForest) for spike detection. Fetch real-time electricity tariff data from ENTSO-E transparency platform (free API) to calculate cost impact of each action.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">When anomalies are detected, use Claude to generate natural-language explanations: "This Wednesday at 14:00 your compressor array consumed 340% above baseline. Estimated excess cost: €87. Likely cause: simultaneous startup. Recommendation: stagger startup times by 15 min to save €2,100/year." This is the product insight, not just a number.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Prophet — free</span>
+                  <span class="tool-badge free">scikit-learn — free</span>
+                  <span class="tool-badge free">ENTSO-E API — free</span>
+                  <span class="tool-badge free">pandas — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">6</div>
+              <div class="step-content">
+                <div class="step-title">Build the weekly digest dashboard</div>
+                <div class="step-desc">A simple dashboard: this week's energy cost vs forecast, top 3 waste events with explanations, action recommendations with estimated savings, and a demand response alert log. Deliver as both a web dashboard and a weekly email digest.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Build the weekly email digest fully with AI. An n8n workflow runs every Monday, pulls data from Supabase, passes it to Claude to write the narrative summary, and sends via Resend (free email API). Zero developer time after initial setup — the agent writes and sends the report automatically.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">n8n — free self-hosted</span>
+                  <span class="tool-badge free">Resend email API — free tier</span>
+                  <span class="tool-badge free">Recharts — free</span>
+                  <span class="tool-badge free">v0.dev UI — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header phase-header-3">
+          <div class="phase-icon pi-3">3</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 3</div>
+            <div class="phase-name">Pilot, Sell, and Add Demand Response</div>
+          </div>
+          <div class="phase-duration">Week 7–12</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">7</div>
+              <div class="step-content">
+                <div class="step-title">Run a 60-day free pilot with 1 factory — manual reports first</div>
+                <div class="step-desc">Connect to their meter, produce weekly reports manually. If they see €3k–€5k in avoidable costs identified in 60 days, offer the automated SaaS at €500/mo. The manual pilot costs you 2 hours/week and builds trust faster than any sales deck.</div>
+                <div class="step-tool">
+                  <span class="tool-badge free">All tools free at pilot stage</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">8</div>
+              <div class="step-content">
+                <div class="step-title">Add demand response as revenue stream</div>
+                <div class="step-desc">Once you have 3+ factory customers aggregated, you qualify for grid DR program participation. When TenneT sends a DR signal, your system automatically notifies each factory with a recommended load reduction action. Factories earn €X per MW reduced. You keep 15–25% as the aggregator.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Build a real-time DR alert agent: when a grid signal arrives, the agent calculates the optimal load reduction for each factory (based on their current production schedule), sends a WhatsApp/SMS notification via Twilio, and logs the response. Fully automated after setup.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Twilio — free tier + usage</span>
+                  <span class="tool-badge free">ENTSO-E signals API — free</span>
+                  <span class="tool-badge free">n8n automation — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-flow">
+      <div class="agent-flow-title">AI Agent workflow — Energy Optimizer</div>
+      <div class="flow-row">
+        <span class="flow-node fn-input">⚡ Smart Meter API</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Forecasting Agent (Prophet)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Anomaly Detector</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-store">🗃 Insight DB</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-node fn-store">🗃 Insight DB</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Narrative Writer (Claude)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-output">📊 Dashboard + Email Digest</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-node fn-input">🔔 Grid DR Signal</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 DR Alert Agent</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-human">📱 Factory Notification</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-output">💰 DR Revenue Logged</span>
+      </div>
+    </div>
+
+    <div class="tools-section">
+      <div class="tools-title">Recommended tools — Idea 2</div>
+      <div class="tools-grid">
+        <div class="tool-card"><div class="tool-card-name">Prophet (Meta)</div><div class="tool-card-role">Time-series forecasting for energy consumption prediction</div><div class="tool-card-price price-free">Free / open source</div></div>
+        <div class="tool-card"><div class="tool-card-name">ENTSO-E API</div><div class="tool-card-role">Real-time EU electricity prices and grid signals — free public API</div><div class="tool-card-price price-free">Free</div></div>
+        <div class="tool-card"><div class="tool-card-name">TimescaleDB</div><div class="tool-card-role">Time-series database optimized for meter data (Postgres extension)</div><div class="tool-card-price price-free">Free tier via Supabase</div></div>
+        <div class="tool-card"><div class="tool-card-name">n8n</div><div class="tool-card-role">Automate weekly report generation, email delivery, DR alerts</div><div class="tool-card-price price-free">Free self-hosted</div></div>
+        <div class="tool-card"><div class="tool-card-name">Resend</div><div class="tool-card-role">Transactional email — weekly digest delivery to factory managers</div><div class="tool-card-price price-free">Free (3,000 emails/mo)</div></div>
+        <div class="tool-card"><div class="tool-card-name">Twilio</div><div class="tool-card-role">SMS/WhatsApp alerts for real-time demand response notifications</div><div class="tool-card-price price-paid">~$0.01/SMS</div></div>
+        <div class="tool-card"><div class="tool-card-name">scikit-learn</div><div class="tool-card-role">Anomaly detection models (IsolationForest, Z-score) for spike detection</div><div class="tool-card-price price-free">Free / open source</div></div>
+        <div class="tool-card"><div class="tool-card-name">Grafana</div><div class="tool-card-role">Beautiful energy dashboards — connects to any DB, free self-hosted</div><div class="tool-card-price price-free">Free self-hosted</div></div>
+      </div>
+    </div>
+
+    <div class="spec-section" id="spec2">
+      <div class="spec-title">Technical specification — for developers</div>
+      <div class="spec-grid">
+        <div class="spec-block">
+          <div class="spec-block-title">Architecture Overview</div>
+          <div class="spec-block-body">
+            <ul>
+              <li><strong>Frontend:</strong> Next.js 14 + Recharts for energy charts, Vercel hosting</li>
+              <li><strong>Backend:</strong> Python FastAPI + Celery workers for scheduled data pulls</li>
+              <li><strong>Database:</strong> Supabase with TimescaleDB extension for meter time-series</li>
+              <li><strong>Scheduler:</strong> Celery Beat — hourly meter pulls, daily forecasts, weekly reports</li>
+              <li><strong>ML layer:</strong> Prophet (forecasting) + scikit-learn (anomaly detection)</li>
+              <li><strong>LLM:</strong> Claude API for narrative generation and recommendation writing</li>
+              <li><strong>Automation:</strong> n8n for report delivery, DR alert routing, Stripe billing sync</li>
+              <li><strong>Integrations:</strong> Eneco, Vattenfall, Engie meter APIs + ENTSO-E price API</li>
+            </ul>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Core Data Models</div>
+          <div class="spec-block-body">
+            <div class="spec-code">-- Meter readings (time-series)
+meter_readings (
+  org_id uuid,
+  meter_id text,
+  timestamp timestamptz,
+  kwh float,
+  tariff_zone text, -- peak|off-peak|night
+  spot_price_eur float,
+  cost_eur float
+)
+
+-- Recommendations
+recommendations (
+  id uuid,
+  org_id uuid,
+  type text, -- load_shift|anomaly|dr_event
+  description text, -- LLM-generated
+  estimated_saving_eur float,
+  action_window_start timestamptz,
+  action_window_end timestamptz,
+  status text -- pending|accepted|dismissed
+)</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Forecasting & Anomaly Pipeline</div>
+          <div class="spec-block-body">
+            <div class="spec-code"># Daily cron: forecast next 7 days
+def run_forecast(org_id):
+  readings = get_readings(org_id, days=90)
+  model = Prophet(
+    daily_seasonality=True,
+    weekly_seasonality=True
+  )
+  model.fit(readings)
+  forecast = model.predict(future_7d)
+
+  # Detect anomalies vs forecast
+  actuals = get_readings(org_id, days=1)
+  z_scores = zscore(actuals.kwh)
+  anomalies = actuals[abs(z_scores) > 2.5]
+
+  # Generate LLM narrative
+  if anomalies:
+    insight = claude.generate(
+      prompt=ANOMALY_PROMPT.format(
+        anomalies=anomalies,
+        tariff=spot_prices
+      )
+    )
+    save_recommendation(org_id, insight)</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">API Endpoints</div>
+          <div class="spec-block-body">
+            <div class="spec-code">GET  /api/energy/readings?from=&to=
+  → paginated hourly meter data
+
+GET  /api/energy/forecast
+  → next 7-day consumption + cost forecast
+
+GET  /api/energy/recommendations
+  → active recommendations with savings
+
+POST /api/energy/recommendations/{id}/accept
+  → marks action taken, tracks outcome
+
+GET  /api/energy/report/weekly
+  → full PDF weekly digest
+
+POST /api/dr/signal
+  → receives TenneT/50Hertz DR signal
+  → triggers customer notification flow
+
+GET  /api/billing/usage
+  → SaaS subscription + DR revenue share</div>
+          </div>
+        </div>
+        <div class="spec-block spec-full">
+          <div class="spec-block-title">MVP Definition — 4–5 weeks dev time with 2 devs</div>
+          <div class="spec-block-body">
+            ✅ Smart meter API connection (Eneco only, v1)<br>
+            ✅ Hourly data ingestion + storage<br>
+            ✅ 7-day consumption forecast (Prophet)<br>
+            ✅ Anomaly detection with LLM-written explanation<br>
+            ✅ Weekly email digest (automated via n8n + Claude)<br>
+            ✅ Simple web dashboard (consumption + recommendations)<br>
+            ✅ Manual DR alert (SMS/email notification — no automated control)<br><br>
+            ❌ NOT in MVP: automated load control, multi-supplier, mobile app, advanced ML models, billing automation
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== IDEA 3 ===================== -->
+<div class="container">
+  <div class="idea-band idea-band-3" id="idea3">
+    <div class="idea-band-rank">TIER 1 · RANK #3 · REGULATORY PULL · AGENTIC POTENTIAL 60–75%</div>
+    <div class="idea-band-title">CSRD Energy & Emissions<br>Reporting Platform</div>
+    <div class="idea-band-desc">Automated Scope 1, 2, and 3 emissions calculation and CSRD-compliant reporting for EU mid-market companies (250–2,000 employees) now legally required to report by 2027. Enter via accounting firm partnerships, not direct sales. Start with a manual checklist tool; automate from there.</div>
+    <div class="idea-band-tags">
+      <span class="tag tag-green">Regulatory urgency 2026–2027</span>
+      <span class="tag tag-green">Low technical complexity</span>
+      <span class="tag tag-amber">Partner-led GTM</span>
+      <span class="tag tag-amber">€2.5k–€8k/yr per client</span>
+      <span class="tag tag-white">Commoditization risk medium-term</span>
+    </div>
+  </div>
+
+  <div class="idea-body">
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-header phase-header-1">
+          <div class="phase-icon pi-1">1</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 1</div>
+            <div class="phase-name">Build the Free Lead Magnet — No Product Yet</div>
+          </div>
+          <div class="phase-duration">Week 1–2</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Read ESRS E1 and build the compliance checklist</div>
+                <div class="step-desc">Download ESRS E1 (EU Corporate Sustainability Reporting Standard — Energy & Climate) from EFRAG.org (free, public). Extract the mandatory disclosure points into a 2-page checklist. This is your lead magnet — a free download that generates inbound from panicking compliance officers.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Upload the ESRS E1 PDF to Claude and prompt: "Extract every mandatory disclosure data point from this standard into a structured checklist. Group by: Scope 1, Scope 2, Scope 3, Energy consumption, Transition plans. Format as a table with column: requirement, data needed, source, difficulty." This replaces 8 hours of reading with 5 minutes.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Claude.ai — free</span>
+                  <span class="tool-badge free">EFRAG.org — free source</span>
+                  <span class="tool-badge free">Notion — free</span>
+                  <span class="tool-badge free">Canva (PDF design) — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Create a landing page and distribute the checklist</div>
+                <div class="step-desc">Simple landing page: "Free CSRD Energy Readiness Assessment — know exactly what data your company needs to collect before the 2027 deadline." Email gate: they enter their email, get the checklist PDF. These are your first warm leads.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use v0.dev to generate the landing page in 3 minutes. Use Claude to write the copy. Publish on Vercel (free). Set up Mailchimp or Brevo (free) for email capture. Then use Claude to write 5 LinkedIn posts about CSRD compliance pain points — schedule one per day for a week. This generates inbound without a sales team.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">v0.dev — free</span>
+                  <span class="tool-badge free">Vercel — free</span>
+                  <span class="tool-badge free">Brevo email — free tier</span>
+                  <span class="tool-badge free">Buffer social — free tier</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Sell a €299 "CSRD Starter Kit" before building any software</div>
+                <div class="step-desc">A structured Excel + Notion template that guides a company through collecting all ESRS E1 data points, calculates Scope 1/2 automatically from inputs, and produces a formatted draft report. Sell it via Gumroad (free to set up). If 20 companies pay €299, you've made €6k and validated that people will pay before you write a line of SaaS code.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Claude to build the entire template structure, write all the help text, and pre-populate the emission factor lookup tables using data from the GHG Protocol and DEFRA emission factors (both free and public). An AI-built template can look extremely professional in hours.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Gumroad — free (takes 10%)</span>
+                  <span class="tool-badge free">Notion — free</span>
+                  <span class="tool-badge free">Google Sheets — free</span>
+                  <span class="tool-badge free">GHG Protocol — free data</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header phase-header-2">
+          <div class="phase-icon pi-2">2</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 2</div>
+            <div class="phase-name">Build the SaaS Product</div>
+          </div>
+          <div class="phase-duration">Week 3–8</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Build the data collection wizard</div>
+                <div class="step-desc">A guided step-by-step form: company profile → energy sources → fuel consumption → electricity consumption → fleet data → supplier data (Scope 3). Each step validates inputs and flags missing data with a "what to do" tooltip. Built as a multi-step React form with Supabase storage.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Cursor to scaffold the entire multi-step form from a spec. Use Claude to generate contextual help text for every field — e.g. "What is a Scope 2 market-based emission? Here's what data you need and where to find it in your energy invoice." This makes the product self-explanatory without a support team.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Cursor IDE — free</span>
+                  <span class="tool-badge free">React Hook Form — free</span>
+                  <span class="tool-badge free">Supabase — free tier</span>
+                  <span class="tool-badge free">Zod validation — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <div class="step-title">Build the emissions calculation engine</div>
+                <div class="step-desc">Pure Python calculation library: Scope 1 (fuel combustion × IPCC emission factors), Scope 2 (electricity kWh × grid emission factor by country), Scope 3 categories 1, 4, 6 (purchased goods, upstream transport, business travel). Emission factors sourced from DEFRA, GHG Protocol, and ENTSO-E (all free and public).</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Ask Claude: "Write a Python class that calculates Scope 1 CO2 emissions from fuel consumption inputs (diesel, natural gas, LPG) using IPCC AR6 emission factors. Include unit conversions and output in tonnes CO2e." Get a working, tested calculation module in minutes. Do the same for Scope 2 and each Scope 3 category.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Python — free</span>
+                  <span class="tool-badge free">DEFRA emission factors — free</span>
+                  <span class="tool-badge free">ENTSO-E grid factors — free</span>
+                  <span class="tool-badge free">Pytest — free</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">6</div>
+              <div class="step-content">
+                <div class="step-title">Build the CSRD report generator</div>
+                <div class="step-desc">Once data is collected and emissions calculated, generate a CSRD-formatted report PDF: company profile, methodology disclosure, Scope 1/2/3 data tables, year-on-year comparison, data quality statements, and an assurance-ready annex. Formatted to ESRS E1 disclosure structure.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Claude to write the narrative sections of every report — the methodology statement, the data quality commentary, the transition plan summary — from structured data inputs. Each report is uniquely written for that company's data, not a mail merge. This is the differentiator vs. DIY Excel templates.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">ReportLab — free</span>
+                  <span class="tool-badge free">WeasyPrint — free</span>
+                  <span class="tool-badge paid">Claude API — ~$0.10/report</span>
+                  <span class="tool-badge free">Jinja2 templates — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-header phase-header-3">
+          <div class="phase-icon pi-3">3</div>
+          <div class="phase-meta">
+            <div class="phase-label">Phase 3</div>
+            <div class="phase-name">Partner-Led Distribution</div>
+          </div>
+          <div class="phase-duration">Week 9–14</div>
+        </div>
+        <div class="phase-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">7</div>
+              <div class="step-content">
+                <div class="step-title">Sign 3 accounting firm referral agreements</div>
+                <div class="step-desc">Target mid-size accounting firms (10–80 staff) that serve manufacturing or logistics clients. Offer: 20% referral commission on first year SaaS revenue, or white-label the product under their brand. They bring the client trust; you bring the tech. This is 10x cheaper than cold outreach.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Claude to draft the partnership agreement template, the one-page partner pitch deck, and the FAQ document for accountant partners. Use n8n to build an automated partner onboarding sequence: welcome email → training video → co-branded PDF toolkit → first client intro call scheduled.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Notion — free</span>
+                  <span class="tool-badge free">n8n — free</span>
+                  <span class="tool-badge free">Loom training videos — free</span>
+                  <span class="tool-badge free">Stripe revenue share — free setup</span>
+                </div>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">8</div>
+              <div class="step-content">
+                <div class="step-title">Build the accountant partner portal</div>
+                <div class="step-desc">A separate dashboard for accounting firm partners: see all their clients' reports, manage onboarding, track commissions, download co-branded PDFs, and access training materials. This makes accountants feel like they're delivering a premium service, not reselling someone else's tool.</div>
+                <div class="step-ai">
+                  <div class="step-ai-label">▸ AI agent use</div>
+                  <div class="step-ai-text">Use Cursor to generate the partner portal UI and backend from a spec. Use Claude to write all the training documentation, FAQ content, and partner email templates — a full content library that takes a developer weeks to produce can be done by an AI in hours.</div>
+                </div>
+                <div class="step-tool">
+                  <span class="tool-badge free">Supabase RLS — free</span>
+                  <span class="tool-badge free">Vercel — free</span>
+                  <span class="tool-badge free">Cursor — free</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agent-flow">
+      <div class="agent-flow-title">AI Agent workflow — CSRD Platform</div>
+      <div class="flow-row">
+        <span class="flow-node fn-input">📝 Data Collection Form</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Gap Checker Agent</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-human">👤 User completes gaps</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Emissions Calculator</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-node fn-agent">🤖 Emissions Calculator</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Narrative Writer (Claude)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-agent">🤖 Report Formatter</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-human">👤 Final Review</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node fn-output">📄 CSRD Report PDF</span>
+      </div>
+    </div>
+
+    <div class="tools-section">
+      <div class="tools-title">Recommended tools — Idea 3</div>
+      <div class="tools-grid">
+        <div class="tool-card"><div class="tool-card-name">EFRAG / ESRS docs</div><div class="tool-card-role">Official CSRD standard source — use as knowledge base for AI prompts</div><div class="tool-card-price price-free">Free public documents</div></div>
+        <div class="tool-card"><div class="tool-card-name">GHG Protocol</div><div class="tool-card-role">Emission factor tables for Scope 1/2/3 calculations</div><div class="tool-card-price price-free">Free</div></div>
+        <div class="tool-card"><div class="tool-card-name">DEFRA emission factors</div><div class="tool-card-role">UK/EU emission factors updated annually — free Excel download</div><div class="tool-card-price price-free">Free</div></div>
+        <div class="tool-card"><div class="tool-card-name">WeasyPrint / ReportLab</div><div class="tool-card-role">Generate professional PDF reports from HTML templates</div><div class="tool-card-price price-free">Free / open source</div></div>
+        <div class="tool-card"><div class="tool-card-name">React Hook Form + Zod</div><div class="tool-card-role">Multi-step data collection wizard with validation</div><div class="tool-card-price price-free">Free / open source</div></div>
+        <div class="tool-card"><div class="tool-card-name">Gumroad</div><div class="tool-card-role">Sell the €299 starter kit template — no dev needed, instant setup</div><div class="tool-card-price price-free">Free (10% transaction fee)</div></div>
+        <div class="tool-card"><div class="tool-card-name">Brevo (ex-Sendinblue)</div><div class="tool-card-role">Email marketing for lead nurture sequence from checklist downloads</div><div class="tool-card-price price-free">Free (300 emails/day)</div></div>
+        <div class="tool-card"><div class="tool-card-name">Airtable</div><div class="tool-card-role">Manual partner pipeline tracking before CRM investment</div><div class="tool-card-price price-free">Free tier</div></div>
+      </div>
+    </div>
+
+    <div class="spec-section" id="spec3">
+      <div class="spec-title">Technical specification — for developers</div>
+      <div class="spec-grid">
+        <div class="spec-block">
+          <div class="spec-block-title">Architecture Overview</div>
+          <div class="spec-block-body">
+            <ul>
+              <li><strong>Frontend:</strong> Next.js 14, multi-step wizard UI, hosted on Vercel</li>
+              <li><strong>Backend:</strong> Python FastAPI — calculation engine + report generation</li>
+              <li><strong>Database:</strong> Supabase Postgres — companies, emissions data, reports</li>
+              <li><strong>Calculations:</strong> Pure Python library (no ML needed for Scope 1/2)</li>
+              <li><strong>LLM:</strong> Claude API for narrative generation per report</li>
+              <li><strong>PDF generation:</strong> WeasyPrint + Jinja2 HTML → PDF pipeline</li>
+              <li><strong>Auth:</strong> Supabase Auth with org-level multi-tenancy (company + partner orgs)</li>
+              <li><strong>Billing:</strong> Stripe — annual SaaS + partner revenue share tracking</li>
+            </ul>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Core Data Models</div>
+          <div class="spec-block-body">
+            <div class="spec-code">-- Companies
+companies (
+  id uuid PRIMARY KEY,
+  partner_id uuid REFERENCES partners,
+  name text, country text,
+  employee_count int,
+  reporting_year int,
+  industry_code text,
+  status text -- collecting|complete|reported
+)
+
+-- Emissions data
+emissions (
+  id uuid,
+  company_id uuid,
+  scope text,       -- 1|2|3
+  category text,    -- fuel|electricity|fleet...
+  activity_value float,
+  activity_unit text,
+  emission_factor float,
+  ef_source text,
+  co2e_tonnes float,
+  data_quality text  -- measured|estimated|proxy
+)
+
+-- Reports
+reports (
+  id uuid,
+  company_id uuid,
+  year int,
+  generated_at timestamptz,
+  pdf_url text,
+  status text -- draft|final|auditor_review
+)</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Emissions Calculation Engine</div>
+          <div class="spec-block-body">
+            <div class="spec-code"># Scope 1 — direct combustion
+def calc_scope1(fuel_type, quantity, unit):
+  ef = EMISSION_FACTORS["scope1"][fuel_type]
+  return convert_to_tonnes(quantity, unit) * ef
+
+# Scope 2 — location-based
+def calc_scope2_location(kwh, country):
+  grid_ef = GRID_FACTORS[country]  # ENTSO-E data
+  return kwh * grid_ef / 1000  # kgCO2e → tCO2e
+
+# Scope 2 — market-based (if supplier cert)
+def calc_scope2_market(kwh, supplier_ef):
+  return kwh * supplier_ef / 1000
+
+# Scope 3 cat 1 — purchased goods
+def calc_scope3_cat1(spend_eur, industry_code):
+  spend_ef = SPEND_FACTORS[industry_code]
+  return spend_eur * spend_ef
+
+# Report totals
+total_scope1 = sum(calc_scope1(...) for each fuel)
+total_scope2 = calc_scope2_location(total_kwh)
+total_scope3 = sum(all_cat_results)</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">Report Generation Pipeline</div>
+          <div class="spec-block-body">
+            <div class="spec-code"># 1. Gather all emissions data
+data = get_company_emissions(company_id, year)
+
+# 2. Generate narrative sections with Claude
+narrative = claude.messages.create(
+  model="claude-sonnet-4-6",
+  system=CSRD_REPORT_SYSTEM_PROMPT,
+  messages=[{
+    "role": "user",
+    "content": f"""
+      Company: {data.name}, {data.country}
+      Industry: {data.industry}
+      Scope 1: {data.scope1_total} tCO2e
+      Scope 2: {data.scope2_total} tCO2e
+      Scope 3: {data.scope3_total} tCO2e
+      Write ESRS E1 disclosure sections:
+      E1-4 (targets), E1-5 (energy),
+      E1-6 (GHG), methodology statement.
+    """
+  }]
+)
+
+# 3. Render HTML template
+html = jinja_env.render("csrd_report.html",
+  data=data, narrative=narrative)
+
+# 4. Convert to PDF
+pdf = weasyprint.HTML(string=html).write_pdf()</div>
+          </div>
+        </div>
+        <div class="spec-block">
+          <div class="spec-block-title">API Endpoints</div>
+          <div class="spec-block-body">
+            <div class="spec-code">GET  /api/companies/{id}/status
+  → data collection completeness %
+
+POST /api/companies/{id}/emissions
+  → save emission activity entry
+
+GET  /api/companies/{id}/emissions/summary
+  → Scope 1/2/3 totals + breakdown
+
+POST /api/companies/{id}/report/generate
+  → triggers PDF generation job
+  → returns: {job_id}
+
+GET  /api/jobs/{id}
+  → check generation status
+
+GET  /api/companies/{id}/report/download
+  → returns: signed URL to PDF
+
+# Partner endpoints
+GET  /api/partner/clients
+  → all client companies + status
+
+GET  /api/partner/commissions
+  → revenue share earned + pending</div>
+          </div>
+        </div>
+        <div class="spec-block spec-full">
+          <div class="spec-block-title">MVP Definition — 4–5 weeks dev time with 2 devs</div>
+          <div class="spec-block-body">
+            ✅ Multi-step data collection wizard (Scope 1 + 2 only in v1)<br>
+            ✅ Emissions calculation engine (Scope 1 + 2, 3 top categories)<br>
+            ✅ Data gap checker with contextual help text<br>
+            ✅ CSRD-formatted PDF report generation with LLM narrative<br>
+            ✅ Basic org management (company + 1 admin user)<br>
+            ✅ Partner referral tracking (manual at first, then automated)<br>
+            ✅ Annual SaaS billing via Stripe<br><br>
+            ❌ NOT in MVP: Scope 3 full coverage, API integrations (ERP/accounting), automated data pulls, audit-ready assurance module, mobile app, multi-language
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="container" id="specs">
+  <div class="summary-box">
+    <div class="summary-box-title">Execution summary — what to do in the next 14 days</div>
+    <div class="summary-grid">
+      <div>
+        <div class="summary-col-title">Idea 1 — Marine Cargo</div>
+        <div class="summary-item">Day 1–3: Contact 3 P&I clubs for sample documents</div>
+        <div class="summary-item">Day 4–7: Build extraction demo with Claude API + PyMuPDF</div>
+        <div class="summary-item">Day 8–10: Book 5 calls with claims managers on LinkedIn</div>
+        <div class="summary-item">Day 11–14: Run live demo on their actual documents</div>
+      </div>
+      <div>
+        <div class="summary-col-title">Idea 2 — Energy Optimizer</div>
+        <div class="summary-item">Day 1–2: Get one factory's smart meter CSV from a contact</div>
+        <div class="summary-item">Day 3–5: Build waste analysis report in Python + Claude</div>
+        <div class="summary-item">Day 6–8: Show the report to the factory CFO/energy manager</div>
+        <div class="summary-item">Day 9–14: Research TenneT/50Hertz aggregator requirements</div>
+      </div>
+      <div>
+        <div class="summary-col-title">Idea 3 — CSRD</div>
+        <div class="summary-item">Day 1–2: Read ESRS E1, build checklist with Claude</div>
+        <div class="summary-item">Day 3–5: Publish landing page + LinkedIn posts</div>
+        <div class="summary-item">Day 6–10: Offer 3 free gap assessment calls</div>
+        <div class="summary-item">Day 11–14: Build €299 starter kit, list on Gumroad</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Generated based on diagnostic analysis · AI Venture Implementation Guide 2026 · Open in any browser
+</footer>
+
+</body>
+</html>

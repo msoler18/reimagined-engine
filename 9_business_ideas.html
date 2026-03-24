@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 AI Business Ideas — Full Analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: #f5f5f3; font-family: Georgia, serif; }
+  button { font-family: Georgia, serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+const data = {
+  verticals: [
+    {
+      id: "manufacturing", num: "01", title: "Industrial Operations",
+      sub: "AI Manufacturing Vision & Defect Detection",
+      color: "#1a56db", lightColor: "#e8f0fe", textColor: "#1e3a8a",
+      ideas: [
+        {
+          id: "mv-a", name: "VisualQC-as-a-Service for Food & Beverage Packagers",
+          badge: "Lowest barrier to entry", badgeColor: "#065f46", badgeBg: "#d1fae5",
+          summary: "Plug-and-play AI visual inspection for food & beverage packaging lines — detecting fill level errors, label misalignment, cap defects, and foreign objects. Deployed on a tablet or affordable edge device using the customer's existing conveyor cameras, with zero line modifications.",
+          benchmark: {
+            competitors: ["Cognex ViDi", "Keyence IV3", "Landing AI", "Instrumental"],
+            gap: "Food SMEs under €50M revenue — ignored by all incumbents due to minimum deal sizes.",
+            detail: "Cognex and Keyence dominate at €50k+ hardware deployments. Landing AI targets Foxconn-scale clients. No affordable, food-specific, software-first solution exists for mid-size packagers (50–500 employees). The mid-market gap is real and uncontested."
+          },
+          why: "Camera costs are down 40% since 2023. Edge compute (Jetson Orin Nano: ~€200) runs real-time CNN inference at line speed. Foundation vision models (SAM2, Grounding DINO) train on 50–100 images — a weekend of data collection, not months. ROI payback is 6–9 months at most mid-size packagers.",
+          revenue: "€800–€2,500/mo SaaS per line + €1,500–€3,000 one-time setup. Target: 30 lines = €60k–€75k MRR.",
+          icp: "Food & beverage co-packers, craft breweries, FMCG contract manufacturers in EU or Colombia with 1–5 production lines and no existing AOI system.",
+          moat: "Proprietary dataset of food-specific defects trained per product SKU. Customers can't easily switch because their defect library lives in your platform.",
+          steps: [
+            { label: "Week 1–2", action: "Don't incorporate yet. Identify 3 food packagers within driving distance. Ask for a 1-day floor visit to photograph defects on their line. Costs €0 — validates your model can learn their specific defect types before writing a line of code." },
+            { label: "Week 3–5", action: "Build a proof of concept using a €200 Jetson Nano, a €80 USB camera, and 100 labeled images. Train a YOLOv8 model. Demo it on the factory floor — you don't need a product, you need a demo that makes the quality manager say 'we need this.'" },
+            { label: "Week 6–8", action: "Charge for the pilot. Propose a 30-day paid pilot at €1,500 flat. If they won't pay for the pilot, they won't pay for the SaaS. If 2 of 3 pay, register the company and build the subscription wrapper." }
+          ]
+        },
+        {
+          id: "mv-b", name: "AI Textile Inspection for Garment Manufacturers (Colombia / LatAm)",
+          badge: "Underdeveloped niche", badgeColor: "#1e40af", badgeBg: "#dbeafe",
+          summary: "Computer vision system for detecting fabric defects (holes, stains, weave irregularities, color deviation) in garment and textile factories — a segment almost entirely ignored by the Cognex/Keyence duopoly due to high SKU variability. Colombia has a significant garment manufacturing sector and almost zero AI adoption in QC.",
+          benchmark: {
+            competitors: ["Uster Technologies", "Elbit Imaging (legacy)", "Matelica AI (Italy)"],
+            gap: "LatAm garment inspection is entirely open — no funded startup targets this region at an accessible price.",
+            detail: "Uster Technologies (Swiss, legacy) dominates yarn/fiber inspection at raw material stage — not finished garment. No funded startup targets garment defect detection in LatAm at an accessible price point. High SKU variability — the main objection — is now solvable with few-shot learning."
+          },
+          why: "Garment QC is done entirely by human inspectors in most LatAm factories — 2–6 people per line, costing $8–$15k/month per line in labor. A €600/mo AI tool that catches 90% of defects pays back in under 30 days. Few-shot learning solves the SKU variability objection that kept legacy players out.",
+          revenue: "$400–$800/mo per inspection station + $800 hardware kit. Colombia entry → expand to Mexico, Peru, Bangladesh via system integrator partners.",
+          icp: "Mid-size garment exporters (100–1,000 employees) in Medellín, Bogotá, or Cali supplying EU/US brands with ISO quality requirements and recurring rejection claims from buyers.",
+          moat: "Partner with INEXMODA (Colombia's national textile body) for simultaneous access to 10+ factories. One trade show demo = pipeline of 20 qualified leads with zero cold outreach.",
+          steps: [
+            { label: "Week 1–2", action: "Contact INEXMODA and request to present at their next supplier meeting. Frame it as 'AI quality research' — not a sales pitch. This gets you in front of 10–20 factory QC managers at once without a product." },
+            { label: "Week 3–5", action: "Run a focus group with 5 factory QC managers. Document: what defects cost them the most? What does one missed defect cost in rejected shipments? This is your product roadmap and sales pitch built simultaneously." },
+            { label: "Week 6–8", action: "Build a single-defect demo (stain detection only) on a fabric sample board using a phone camera + YOLOv8. Show it at the next INEXMODA event. If 3 factories ask 'can you do this for us?' — you have your first customers." }
+          ]
+        },
+        {
+          id: "mv-c", name: "AI Weld & Surface Inspection for Metal Fabricators (EU Mid-Market)",
+          badge: "Higher ticket, longer cycle", badgeColor: "#92400e", badgeBg: "#fef3c7",
+          summary: "AI vision system for welding defect detection and surface quality inspection (cracks, porosity, inclusions) in metal fabrication shops — where a single missed defect can mean €10k–€100k in recalled parts. Positioned as an affordable alternative to Cognex for shops producing structural components, pressure vessels, or automotive parts.",
+          benchmark: {
+            competitors: ["Cognex 3D-A5000", "Eddyfi NDT", "Neurala", "Vanti AI"],
+            gap: "EU metal fabricators €5M–€50M revenue — underserved by AI-native tools at accessible price.",
+            detail: "Eddyfi and Cognex are embedded at Airbus-tier manufacturers. The 500–2,000 employee metal fabricator in Germany, Netherlands, or Belgium is largely unserved by AI-native quality tools. EU ISO 3834 / EN 1090 compliance creates regulatory pull that makes this a cost-center buy."
+          },
+          why: "EU ISO 3834 / EN 1090 welding compliance creates regulatory pull — fabricators making structural steel need documented inspection records. An AI tool producing automatic EN-aligned inspection reports removes a major compliance headache and justifies €3k–€5k/mo easily.",
+          revenue: "€2,000–€5,000/mo SaaS + €4,000–€8,000 hardware/setup. High NRR — compliance-driven tools almost never churn once embedded in QC workflows.",
+          icp: "Metal fabricators in DACH, Benelux, or Nordics producing structural components, pressure equipment, or automotive subassemblies under EN/ISO quality obligations.",
+          moat: "Partner with welding certification bodies (SLV Germany, IIW member institutes) who refer clients needing inspection system upgrades. Warm, pre-qualified leads without cold outreach.",
+          steps: [
+            { label: "Week 1–2", action: "Identify 10 EN 1090-certified fabricators via the CE marking database (publicly searchable). Call their quality managers directly — ask: 'How do you currently handle weld inspection documentation?' You learn their workflow; they open up about pain." },
+            { label: "Week 3–5", action: "Shadow 2 QC managers for a day each. Watch the actual inspection process. Where does it take most time? Where do defects slip through? This reveals whether your AI needs to replace the eye, the report, or the decision — three very different products." },
+            { label: "Week 6–8", action: "Propose a compliance-framed pilot: 'We run AI-assisted weld inspection for 30 days alongside your existing process. You get an EN-formatted inspection report automatically. €2,500 flat.' The compliance angle makes it a cost-center buy, not discretionary." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "insurance", num: "02", title: "Regulated Operations",
+      sub: "AI Insurance Claims — Specialty Lines",
+      color: "#0f766e", lightColor: "#ccfbf1", textColor: "#134e4a",
+      ideas: [
+        {
+          id: "ins-a", name: "AI Claims Document Intelligence for Marine Cargo Insurers",
+          badge: "Clearest gap, fastest to close", badgeColor: "#065f46", badgeBg: "#d1fae5",
+          summary: "LLM-powered platform that ingests unstructured marine cargo claim documents (bills of lading, survey reports, loss adjuster notes, phytosanitary certs) and automatically extracts structured claim data, flags coverage gaps, classifies liability, and drafts the initial settlement recommendation — cutting claim handling from 4–6 weeks to 3–5 days.",
+          benchmark: {
+            competitors: ["Tractable (auto/property)", "Shift Technology (fraud)", "Sedgwick (loss adj.)"],
+            gap: "Marine cargo LLM document pipeline — no funded startup has built this specific workflow.",
+            detail: "Tractable and Shift are embedded in auto/property — neither has a marine cargo-specific LLM pipeline. Sedgwick built a 100-person marine claims unit in Jan 2026 — validating demand, not solving document automation. The 8–15 document types per marine claim are exactly what LLMs handle best."
+          },
+          why: "Marine cargo claims involve 8–15 distinct document types per claim, each structured differently, often multilingual, full of technical shipping terminology that generic OCR mangles. LLMs with domain-specific prompting handle this extremely well. No funded startup has built this specific pipeline.",
+          revenue: "$3–$8 per claim processed (usage-based) OR $3k–$12k/mo subscription for under 500 claims/mo. Mid-size marine insurer processes 200–800 claims/mo = $600–$6,400/mo per customer.",
+          icp: "Mid-tier marine cargo insurers and Lloyd's syndicates (50–300 employees) processing 100–1,000 claims/month in London, Amsterdam, or Hamburg markets.",
+          moat: "Position as 'claims triage & document extraction' — not automated decision-making. Human loss adjuster reviews all outputs, sidestepping Solvency II AI governance concerns entirely and speeding procurement by months.",
+          steps: [
+            { label: "Week 1–2", action: "Get 20 anonymized marine claim documents. Contact a maritime law firm, freight forwarder, or P&I club. Ask for sanitized document samples for 'AI research purposes.' This is your training data and demo material — costs nothing and is standard practice." },
+            { label: "Week 3–5", action: "Build a Claude/GPT-4 document extraction demo in 2 weeks. Input: PDF of bill of lading + survey report. Output: JSON with claim value, cargo type, port of loss, liability party, coverage flag. Show this — not a deck — to 5 claims managers. Ask: 'Is this output useful? What's wrong?'" },
+            { label: "Week 6–8", action: "Attend the International Union of Marine Insurance (IUMI) annual conference or a Lloyd's Market Association event. These are the rooms where marine claims managers gather. One conversation leading to a pilot is worth 100 cold emails." }
+          ]
+        },
+        {
+          id: "ins-b", name: "AI Fraud Detection for Agricultural & Crop Insurance",
+          badge: "Regulatory tailwind, low competition", badgeColor: "#1e40af", badgeBg: "#dbeafe",
+          summary: "ML platform combining satellite imagery analysis, weather data, and historical claims patterns to detect fraudulent or inflated agricultural insurance claims — where manual verification is almost impossible at scale and fraud rates run 15–25% in some markets. Relevant for EU CAP reform subsidies and LatAm markets.",
+          benchmark: {
+            competitors: ["Agrology", "Descartes Underwriting", "Arbol (parametric)"],
+            gap: "Fraud detection specifically — all three focus on parametric underwriting/pricing, not fraud signal detection.",
+            detail: "Descartes and Arbol focus on parametric underwriting — pricing risk from satellite data, not detecting fraud in traditional claims. EU CAP reform (2023–2027) is pushing insurers to digitize verification. Nobody owns this fraud-detection niche. The free satellite data stack is the unlock."
+          },
+          why: "Sentinel-2 and Landsat satellite imagery is free via ESA/NASA APIs. Combined with ECMWF weather data (also free for research), this gives a powerful fraud signal without paying for proprietary data. The moat is the model trained on historical fraudulent vs legitimate claim patterns.",
+          revenue: "$1.50–$4 per claim verified + SaaS platform fee $2k–$8k/mo. Agricultural insurer processing 5,000 claims/season = $7,500–$20,000 in verification fees alone.",
+          icp: "Agricultural reinsurers and national crop insurance programs: Agroseguro (Spain), FGCA (France), Finagro (Colombia). Also microinsurers in LatAm where verification infrastructure is weakest.",
+          moat: "Free satellite data + labeled fraud examples from a government partner = a model nobody can replicate without the same data. Colombia's Finagro is the entry point and the credibility signal for EU expansion.",
+          steps: [
+            { label: "Week 1–2", action: "Build a free satellite crop health monitor using Sentinel-2 NDVI data and Python (sentinelsat library). Target a known agricultural region. This becomes your demo: 'we can tell from satellite whether a claimed crop loss actually occurred.' Publish on GitHub — generates inbound interest." },
+            { label: "Week 3–5", action: "Contact Finagro (Colombia) or Agroseguro (Spain) with the satellite demo. Frame as a research partnership — ask for access to anonymized historical claims data to train a fraud detection model. Government-linked insurers engage because it aligns with their anti-fraud mandate." },
+            { label: "Week 6–8", action: "Don't build a product yet. These weeks are purely about getting labeled fraud data — the real barrier to entry. Once you have 500+ labeled examples, you have a defensible model. Without it, the product is generic and anyone replicates it in a weekend." }
+          ]
+        },
+        {
+          id: "ins-c", name: "AI Policy Compliance Checker for Trade Credit Insurers",
+          badge: "High ticket, longer GTM", badgeColor: "#92400e", badgeBg: "#fef3c7",
+          summary: "LLM tool that continuously monitors a portfolio of trade credit insurance policies, flags compliance breaches (unreported buyer limit changes, overdue premium notifications, declaration deadlines), and auto-generates compliance reports — replacing the manual compliance function most mid-size trade credit insurers still run on spreadsheets.",
+          benchmark: {
+            competitors: ["Atradius (internal)", "Coface (internal)", "Euler Hermes (internal)", "PolicyFly (YC)"],
+            gap: "Mid-size trade credit insurers and MGAs worldwide — the big three have internal tools, nobody else does.",
+            detail: "The big three (Atradius, Coface, Euler Hermes) have internal compliance tooling. The 50+ mid-size trade credit insurers and MGAs worldwide do not. PolicyFly automates specialty workflows but not compliance monitoring specifically. A missed policy condition can void €500k+ in coverage — this is risk infrastructure."
+          },
+          why: "A missed policy condition in trade credit can void coverage on a €500k+ buyer limit — existential for an insurer. Once embedded in the compliance workflow, this tool never churns. It's not a nice-to-have; it's risk infrastructure, which means pricing power and near-zero voluntary churn.",
+          revenue: "€5k–€20k/mo enterprise SaaS per insurer. 10 customers = €600k–€2.4M ARR. Requires one credible customer reference to unlock the pipeline.",
+          icp: "Mid-size trade credit insurers (€100M–€2B premium volume), captive trade credit programs at large corporates, and specialist MGAs in London, Amsterdam, Paris, or Hamburg.",
+          moat: "Start with a large corporate's captive trade credit program — shorter procurement cycle than a licensed insurer. One win there is the reference that opens insurance company doors.",
+          steps: [
+            { label: "Week 1–2", action: "Map the 20 largest trade credit insurance MGAs in Europe using Lloyd's Market Association or ICISA member lists — both public. LinkedIn their compliance or operations directors. Opening: 'How do you currently track policy condition breaches across your portfolio?'" },
+            { label: "Week 3–5", action: "Run 5 discovery calls before writing a line of code. Learn: is the pain in tracking (they don't know about breaches), documentation (they know but can't prove it), or escalation (they can't act fast enough)? Each answer leads to a completely different product." },
+            { label: "Week 6–8", action: "Build a manual prototype first: offer to run a 'compliance audit' using their own policy documents and a custom GPT. Charge €3k–€5k for the audit. If the output identifies a €200k coverage breach risk, the SaaS sells itself in the follow-up conversation." }
+          ]
+        }
+      ]
+    },
+    {
+      id: "energy", num: "03", title: "Energy Optimization",
+      sub: "AI C&I Demand Response & Efficiency",
+      color: "#b45309", lightColor: "#fef3c7", textColor: "#78350f",
+      ideas: [
+        {
+          id: "en-a", name: "AI Energy Cost Optimizer for Industrial SMEs (EU)",
+          badge: "Fastest payback, clearest buyer", badgeColor: "#065f46", badgeBg: "#d1fae5",
+          summary: "SaaS platform that connects to a factory's smart meter via API, uses ML to forecast consumption patterns, automatically shifts flexible loads (HVAC, compressors, chillers) to off-peak tariff windows, and participates in demand response programs — reducing energy bills 15–30% with zero hardware changes.",
+          benchmark: {
+            competitors: ["AutoGrid (Enel, enterprise)", "Schneider EcoStruxure", "Tibo Energy (NL, €7M seed)", "Nectar (YC)"],
+            gap: "EU industrial SMEs — Tibo targets large facilities, AutoGrid is utility-scale, Nectar is US-focused.",
+            detail: "Tibo Energy (Amsterdam, €7M seed June 2025) targets high-energy facilities — not SMEs. AutoGrid was acquired by Enel for utility-scale demand response. Nectar (YC) targets US commercial buildings. EU industrial SMEs (€5M–€100M revenue) remain underserved despite EU electricity prices being 2–3x US levels."
+          },
+          why: "EU electricity prices for industrial SMEs are 2–3x US levels — a factory spending €200k/year on energy saving 20% = €40k/year saved. At €500/mo SaaS, that's an 80x ROI. CSRD reporting requirements (hitting SMEs 2026–2027) create a second buyer: the sustainability manager needing kWh data for Scope 2 reports.",
+          revenue: "€300–€900/mo SaaS + 15–25% revenue share on demand response payments earned. The DR revenue share creates a recurring income stream that grows without adding customers.",
+          icp: "EU industrial SMEs with energy bills €80k–€500k/year: food processors, cold storage operators, plastics manufacturers, printing houses with flexible loads that can shift without affecting output.",
+          moat: "EU smart meter data accessible via energy supplier APIs (Eneco, Vattenfall, Engie). Pure software — no hardware. Demand response revenue share creates financial alignment with customers that competitors can't easily replicate.",
+          steps: [
+            { label: "Week 1–2", action: "Get one factory's energy data. Ask any manufacturing contact for 12 months of hourly smart meter CSV export — freely available from their energy supplier. Build a simple peak/off-peak cost analysis in Python. Show: 'you're spending €X more than necessary by running compressors at peak tariff.'" },
+            { label: "Week 3–5", action: "Contact your national grid's demand response aggregator program — TenneT FCR/aFRR in the Netherlands, 50Hertz in Germany. These programs pay factories to reduce load on request. You become the intermediary handling automation and taking revenue share. Second revenue stream, no new sales." },
+            { label: "Week 6–8", action: "Run a 60-day free pilot with one factory — connect to their smart meter, produce a weekly 'energy waste report' manually at first. If they see €3k–€5k in avoidable costs identified, they'll pay €500/mo to automate it. Prove value before building the automation layer." }
+          ]
+        },
+        {
+          id: "en-b", name: "CSRD Energy & Emissions Reporting Platform for EU Mid-Market",
+          badge: "Regulatory urgency = forced budget", badgeColor: "#1e40af", badgeBg: "#dbeafe",
+          summary: "Automated Scope 1, 2, and 3 emissions calculation and CSRD-compliant reporting platform for EU mid-market companies (250–2,000 employees) now legally required to report under the Corporate Sustainability Reporting Directive from 2026–2027 — most of whom have zero infrastructure to comply.",
+          benchmark: {
+            competitors: ["Watershed (€30k+ ACV)", "Persefoni (enterprise)", "Sweep", "Greenly", "Plan A"],
+            gap: "CSRD-specific tool priced for mid-market (€3k–€8k/year) — the mandatory compliance segment nobody has targeted.",
+            detail: "Watershed and Persefoni target large enterprises at €30k–€150k ACV. Greenly and Plan A are more accessible but generic. Nobody has built a CSRD-specific tool priced for a 300-person food manufacturer at €3k–€8k/year — the mandatory mid-market segment that must comply by 2027."
+          },
+          why: "CSRD hit large companies in 2024. Mid-market (250+ employees) compliance starts in fiscal year 2026 — reports due early 2027. These companies are actively looking for solutions right now. In 12 months this urgency fades as the market consolidates. The window to land customers is specifically 2026.",
+          revenue: "€2,500–€8,000/year SaaS per company + €1,500–€3,000 one-time onboarding. 100 customers = €250k–€800k ARR. Upsell: verified/audited report add-on at €1,500–€3,000.",
+          icp: "EU companies with 250–2,000 employees in energy-intensive sectors (manufacturing, logistics, food & agriculture) in Germany, Netherlands, France, or Spain where CSRD is actively enforced.",
+          moat: "Partner with mid-market accounting firms — they are the ones their clients call about CSRD. A referral arrangement with 10 accounting firms gives access to their entire client base without cold outreach.",
+          steps: [
+            { label: "Week 1–2", action: "Read ESRS E1 (the CSRD energy/climate standard) in full. The actual data points required are a 2-page checklist. Build that checklist as a free downloadable 'CSRD Energy Readiness Assessment' — generates inbound leads from companies panicking about the 2027 deadline." },
+            { label: "Week 3–5", action: "Offer 3 free CSRD gap assessments — a 2-hour call walking through the checklist with a sustainability or finance manager. Charge nothing. You get: deep understanding of where companies are stuck (usually Scope 3 data), and 3 warm leads who've invested time with you." },
+            { label: "Week 6–8", action: "Build a €299 'CSRD starter kit' before building a SaaS — a templated Excel/Notion system that gets a company 80% compliant. Sell 20 of these to validate willingness to pay. If they buy the template, they'll buy the SaaS to automate it next year." }
+          ]
+        },
+        {
+          id: "en-c", name: "AI Energy Management for Cold Chain Operators (Food & Pharma)",
+          badge: "Niche with high criticality", badgeColor: "#92400e", badgeBg: "#fef3c7",
+          summary: "Specialized AI energy optimization for cold storage and refrigerated transport operators — where energy is 40–60% of operating costs, temperature compliance is legally mandated, and predictive load management directly prevents both cost overruns and compliance violations. Generic energy tools handle cold chain constraints poorly.",
+          benchmark: {
+            competitors: ["Logility", "Lineage Logistics (internal only)", "Emerson Climate (hardware)"],
+            gap: "Independent cold storage SMEs — Lineage's tools are proprietary, Emerson is hardware-coupled, nobody serves the independent operator.",
+            detail: "Lineage Logistics has proprietary AI energy tools — not available externally. Emerson Climate sells hardware-coupled HVAC optimization, not a software-first AI layer. Independent cold storage operators (hundreds across EU) have nothing designed for their specific constraints: defrost cycles, door events, temperature bands."
+          },
+          why: "A cold storage facility spending €500k/year on energy saving 20% = €100k/year. At €800/mo SaaS, that's a 10x ROI in year one. The compliance angle (GDP for pharma, food safety for food) means the operations manager, not just the CFO, is a motivated buyer — dual-champion sales motion.",
+          revenue: "€600–€1,500/mo per facility + optional hardware sensor kit at cost. A regional cold storage operator with 5 facilities = €3k–€7.5k MRR from a single enterprise account.",
+          icp: "Independent cold storage operators (5–50 facilities), 3PL providers with refrigerated warehouses, pharmaceutical distributors with GDP compliance requirements in EU and Colombia.",
+          moat: "Defrost cycle optimization — predicting optimal defrost windows based on load, door events, and ambient temp — can reduce energy use 8–12%. Generic energy tools don't model defrost cycles. This specificity is the defensible feature incumbents won't build for a niche.",
+          steps: [
+            { label: "Week 1–2", action: "Find one cold storage operator willing to share 6 months of energy data + temperature logs. Frame: 'we're researching cold chain energy patterns — in exchange for your data, you get a free energy waste analysis.' Most operators have never seen their data visualized intelligently." },
+            { label: "Week 3–5", action: "Build a defrost cycle optimizer demo in 3 weeks. It doesn't need to control anything — just show: 'if you had shifted your defrost cycles to these windows last month, you would have saved €X.' A single Python model with matplotlib charts. This demo closes pilots." },
+            { label: "Week 6–8", action: "Attend EuroFreeze or GCCA Europe (Global Cold Chain Alliance Europe) — primary trade events for cold storage operators. A tabletop demo showing real savings from real data is the highest-conversion sales motion in this industry. One event = 10 qualified conversations." }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+function App() {
+  const [activeVertical, setActiveVertical] = useState(0);
+  const [activeIdea, setActiveIdea] = useState(0);
+  const [activeTab, setActiveTab] = useState("overview");
+
+  const vertical = data.verticals[activeVertical];
+  const idea = vertical.ideas[activeIdea];
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#f5f5f3", padding: "2rem 1rem" }}>
+      <div style={{ maxWidth: 860, margin: "0 auto" }}>
+
+        <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#9ca3af", display: "block", marginBottom: 5 }}>Top 3 Verticals · 3 Ideas Each · Standalone Market Analysis</span>
+        <h1 style={{ fontSize: 26, fontWeight: 700, margin: "0 0 4px", letterSpacing: "-0.02em", color: "#111827" }}>9 Real, Applicable AI Business Ideas</h1>
+        <p style={{ fontSize: 13, color: "#6b7280", margin: "0 0 1.5rem" }}>With competitive benchmark, market positioning, and concrete 8-week first steps</p>
+
+        {/* Vertical selector */}
+        <div style={{ display: "flex", gap: 6, marginBottom: "1rem", flexWrap: "wrap" }}>
+          {data.verticals.map((v, i) => (
+            <button key={v.id} onClick={() => { setActiveVertical(i); setActiveIdea(0); setActiveTab("overview"); }} style={{
+              padding: "9px 18px", borderRadius: 8, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 600,
+              background: activeVertical === i ? v.color : "#e5e7eb",
+              color: activeVertical === i ? "#fff" : "#374151",
+              boxShadow: activeVertical === i ? `0 2px 10px ${v.color}55` : "none", transition: "all 0.15s"
+            }}>{v.num} — {v.title}</button>
+          ))}
+        </div>
+
+        {/* Vertical label */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: "1rem", padding: "10px 16px", background: vertical.lightColor, borderRadius: 8 }}>
+          <span style={{ fontSize: 22, fontWeight: 700, color: vertical.color, fontFamily: "monospace" }}>{vertical.num}</span>
+          <div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: vertical.textColor }}>{vertical.title}</div>
+            <div style={{ fontSize: 12, color: "#6b7280" }}>{vertical.sub}</div>
+          </div>
+        </div>
+
+        {/* Idea selector */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, marginBottom: "1.25rem" }}>
+          {vertical.ideas.map((id2, i) => (
+            <button key={id2.id} onClick={() => { setActiveIdea(i); setActiveTab("overview"); }} style={{
+              padding: "12px", borderRadius: 10, textAlign: "left", cursor: "pointer",
+              border: activeIdea === i ? `2px solid ${vertical.color}` : "1.5px solid #e5e7eb",
+              background: activeIdea === i ? vertical.lightColor : "#fff", transition: "all 0.15s"
+            }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: vertical.color, marginBottom: 5, textTransform: "uppercase", letterSpacing: "0.07em" }}>Idea {["A","B","C"][i]}</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "#111827", lineHeight: 1.4, marginBottom: 8 }}>{id2.name.length > 52 ? id2.name.slice(0, 52) + "…" : id2.name}</div>
+              <span style={{ fontSize: 10, padding: "2px 8px", borderRadius: 10, background: id2.badgeBg, color: id2.badgeColor, fontWeight: 700 }}>{id2.badge}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Main card */}
+        <div style={{ background: "#fff", border: "1.5px solid #e5e7eb", borderRadius: 12, overflow: "hidden", marginBottom: "1.25rem" }}>
+          <div style={{ padding: "1rem 1.25rem", borderBottom: "1px solid #f3f4f6", background: "#fafafa" }}>
+            <div style={{ fontSize: 10, fontWeight: 700, color: vertical.color, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 5 }}>Idea {["A","B","C"][activeIdea]} of 3 — {vertical.title}</div>
+            <h2 style={{ fontSize: 17, fontWeight: 700, color: "#111827", margin: "0 0 8px", lineHeight: 1.35 }}>{idea.name}</h2>
+            <span style={{ fontSize: 11, padding: "3px 10px", borderRadius: 10, background: idea.badgeBg, color: idea.badgeColor, fontWeight: 700 }}>{idea.badge}</span>
+          </div>
+
+          <div style={{ display: "flex", borderBottom: "1px solid #f0f0f0" }}>
+            {[{id:"overview",label:"Overview"},{id:"benchmark",label:"Benchmark"},{id:"steps",label:"First Steps (8 wks)"}].map(tab => (
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{
+                padding: "11px 20px", border: "none", cursor: "pointer", fontSize: 13, fontWeight: 500, background: "transparent",
+                color: activeTab === tab.id ? vertical.color : "#6b7280",
+                borderBottom: activeTab === tab.id ? `2.5px solid ${vertical.color}` : "2.5px solid transparent", transition: "all 0.1s"
+              }}>{tab.label}</button>
+            ))}
+          </div>
+
+          <div style={{ padding: "1.25rem" }}>
+            {activeTab === "overview" && (
+              <div>
+                <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.8, margin: "0 0 1rem", fontStyle: "italic" }}>{idea.summary}</p>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 10 }}>
+                  {[{label:"Revenue Model",value:idea.revenue},{label:"Ideal Customer (ICP)",value:idea.icp}].map(item => (
+                    <div key={item.label} style={{ background: "#f9fafb", borderRadius: 8, padding: "12px 14px" }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6, display: "block" }}>{item.label}</span>
+                      <p style={{ fontSize: 12, color: "#111827", margin: 0, lineHeight: 1.65 }}>{item.value}</p>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                  {[{label:"Why AI Works Here",value:idea.why},{label:"Defensibility / Moat",value:idea.moat}].map(item => (
+                    <div key={item.label} style={{ background: "#f9fafb", borderRadius: 8, padding: "12px 14px" }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 6, display: "block" }}>{item.label}</span>
+                      <p style={{ fontSize: 12, color: "#111827", margin: 0, lineHeight: 1.65 }}>{item.value}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === "benchmark" && (
+              <div>
+                <div style={{ background: "#f9fafb", borderRadius: 8, padding: "14px", marginBottom: 10 }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8, display: "block" }}>Existing Players</span>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 }}>
+                    {idea.benchmark.competitors.map(c => (
+                      <span key={c} style={{ fontSize: 11, padding: "3px 10px", borderRadius: 10, border: "1px solid #d1d5db", color: "#374151" }}>{c}</span>
+                    ))}
+                  </div>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.7 }}>{idea.benchmark.detail}</p>
+                </div>
+                <div style={{ background: vertical.lightColor, borderRadius: 8, padding: "14px", border: `1px solid ${vertical.color}33` }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: vertical.color, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 8, display: "block" }}>The Gap You're Entering</span>
+                  <p style={{ fontSize: 14, color: vertical.textColor, margin: "0 0 8px", lineHeight: 1.6, fontStyle: "italic", fontWeight: 600 }}>"{idea.benchmark.gap}"</p>
+                  <p style={{ fontSize: 12, color: "#374151", margin: 0, lineHeight: 1.7 }}>This is a space with real competitors — meaning the market is validated — but none of them are serving the specific segment described in the ICP. That's the definition of a beachhead worth attacking: proven demand, underserved niche.</p>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "steps" && (
+              <div>
+                <p style={{ fontSize: 12, color: "#6b7280", margin: "0 0 1rem", fontStyle: "italic", lineHeight: 1.6 }}>The first step is never "register a company" or "build the product." It is always: get in front of real buyers or build a zero-cost demo on real data. The company gets built around validated demand — not the other way around.</p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {idea.steps.map((step, i) => (
+                    <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+                      <div style={{ width: 30, height: 30, borderRadius: "50%", background: vertical.color, color: "#fff", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 2 }}>{i+1}</div>
+                      <div style={{ background: "#f9fafb", borderRadius: 8, padding: "12px 14px", flex: 1 }}>
+                        <span style={{ fontSize: 10, fontWeight: 700, color: vertical.color, textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 5, display: "block" }}>{step.label}</span>
+                        <p style={{ fontSize: 13, color: "#111827", margin: 0, lineHeight: 1.7 }}>{step.action}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ marginTop: 14, padding: "11px 14px", background: "#fffbeb", border: "1px solid #fcd34d", borderRadius: 8 }}>
+                  <p style={{ fontSize: 12, color: "#92400e", margin: 0, lineHeight: 1.65 }}><strong>When to incorporate:</strong> After step 3 — when a customer has agreed to pay for a pilot. Not before. Exception: if a customer requires a legal entity to sign a contract, incorporate immediately at that point.</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div style={{ padding: "1rem 1.25rem", background: "#f9fafb", borderRadius: 10, border: "1px solid #e5e7eb" }}>
+          <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.07em", marginBottom: 10, display: "block" }}>Quick Reference — All 9 Ideas</span>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+            {[
+              { label: "Fastest to pilot (6–8 wks)", color: "#065f46", bg: "#d1fae5", items: ["Vision A — Food packaging QC", "Insurance A — Marine cargo docs", "Energy A — Industrial SME"] },
+              { label: "Highest ceiling (18–36 mo)", color: "#1e3a8a", bg: "#dbeafe", items: ["Insurance C — Trade credit", "Energy B — CSRD platform", "Vision C — Weld inspection"] },
+              { label: "Best LatAm entry", color: "#78350f", bg: "#fef3c7", items: ["Vision B — Textile (Colombia)", "Insurance B — Agri fraud (Finagro)", "Energy C — Cold chain"] }
+            ].map(col => (
+              <div key={col.label} style={{ background: col.bg, borderRadius: 8, padding: "10px 12px" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: col.color, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 7 }}>{col.label}</div>
+                {col.items.map(item => (
+                  <div key={item} style={{ fontSize: 11, color: "#111827", padding: "4px 0", borderBottom: "1px solid rgba(0,0,0,0.07)", lineHeight: 1.45 }}>{item}</div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p style={{ fontSize: 11, color: "#9ca3af", textAlign: "center", marginTop: "1.5rem" }}>Generated with Claude · AI Venture Analysis 2026</p>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+</script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico Técnico — 9 Ideas de Negocio AI</title>
+  <style>
+    :root{
+      --bg:#f5f5f3;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --green:#065f46;
+      --greenbg:#d1fae5;
+      --blue:#1d4ed8;
+      --bluebg:#dbeafe;
+      --amber:#92400e;
+      --amberbg:#fef3c7;
+      --red:#991b1b;
+      --redbg:#fee2e2;
+      --shadow:0 10px 30px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height:1.6;
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:32px 18px 60px;
+    }
+    .hero{
+      background:linear-gradient(135deg,#111827 0%, #1f2937 100%);
+      color:#fff;
+      border-radius:20px;
+      padding:28px 28px 22px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+    .eyebrow{
+      display:inline-block;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      opacity:.8;
+      margin-bottom:8px;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size:34px;
+      line-height:1.15;
+    }
+    .hero p{
+      margin:0;
+      color:#d1d5db;
+      max-width:900px;
+      font-size:15px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:20px;
+    }
+    .span-12{grid-column:span 12}
+    .span-8{grid-column:span 8}
+    .span-6{grid-column:span 6}
+    .span-4{grid-column:span 4}
+    .span-3{grid-column:span 3}
+    h2{
+      margin:0 0 12px;
+      font-size:22px;
+      line-height:1.25;
+    }
+    h3{
+      margin:0 0 10px;
+      font-size:17px;
+      line-height:1.3;
+    }
+    .muted{color:var(--muted)}
+    .pill{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      margin-right:8px;
+      margin-bottom:8px;
+    }
+    .green{background:var(--greenbg); color:var(--green)}
+    .blue{background:var(--bluebg); color:var(--blue)}
+    .amber{background:var(--amberbg); color:var(--amber)}
+    .red{background:var(--redbg); color:var(--red)}
+    .rank{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding:14px 0;
+      border-top:1px solid var(--line);
+    }
+    .rank:first-child{border-top:none; padding-top:0}
+    .num{
+      width:36px; height:36px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:15px; flex:0 0 36px;
+      background:#111827; color:#fff;
+    }
+    .score{
+      font-size:13px; color:var(--muted); margin-top:4px;
+    }
+    .idea{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      margin-top:12px;
+      background:#fcfcfc;
+    }
+    .idea h4{
+      margin:0 0 8px;
+      font-size:16px;
+    }
+    .kvs{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    .kv{
+      background:#f9fafb;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px;
+    }
+    .kv .k{
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#9ca3af;
+      display:block;
+      margin-bottom:6px;
+    }
+    ul{
+      margin:10px 0 0 18px;
+      padding:0;
+    }
+    li{margin:4px 0}
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:14px;
+      margin-top:8px;
+    }
+    .table th, .table td{
+      border-bottom:1px solid var(--line);
+      padding:12px 10px;
+      text-align:left;
+      vertical-align:top;
+    }
+    .table th{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#6b7280;
+      background:#fafafa;
+    }
+    .footer{
+      margin-top:18px;
+      font-size:12px;
+      color:#6b7280;
+      text-align:center;
+    }
+    @media (max-width:900px){
+      .span-8,.span-6,.span-4,.span-3{grid-column:span 12}
+      .kvs{grid-template-columns:1fr}
+      h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Diagnóstico técnico y crítico</div>
+      <h1>9 ideas de negocio AI — análisis para emprendimiento</h1>
+      <p>
+        Este diagnóstico no valida las ideas por defecto. Prioriza ejecutabilidad real, potencial de revenue, fricción comercial,
+        posibilidad de automatización con agentes AI y riesgo de convertir una buena tesis en un negocio lento o difícil de vender.
+      </p>
+    </section>
+
+    <div class="grid">
+      <section class="card span-12">
+        <h2>1. Diagnóstico general</h2>
+        <p>
+          El documento original está bien planteado: las ideas son concretas, industriales y con un gap identificable.
+          El problema es otro: la mayoría sigue el patrón <strong>“AI + industria tradicional = SaaS B2B”</strong>.
+          Eso suena sólido, pero suele esconder ventas lentas, integraciones complejas, necesidad de credibilidad alta y una carga de implementación mayor de la que parece.
+        </p>
+        <div style="margin-top:10px">
+          <span class="pill green">Punto fuerte: problemas reales</span>
+          <span class="pill blue">Punto fuerte: nichos específicos</span>
+          <span class="pill amber">Riesgo: GTM lento</span>
+          <span class="pill red">Riesgo: muchas no son “SaaS puro”</span>
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <h2>2. Conclusión ejecutiva</h2>
+        <ul>
+          <li><strong>Mejor idea general:</strong> Marine Cargo Claims AI.</li>
+          <li><strong>Mejor idea con ahorro medible:</strong> Energy Cost Optimizer for Industrial SMEs.</li>
+          <li><strong>Mejor idea para capturar budget regulatorio:</strong> CSRD Reporting Platform.</li>
+          <li><strong>Más difíciles de arrancar bien:</strong> Weld inspection, agri fraud y trade credit compliance.</li>
+          <li><strong>Error típico del portafolio:</strong> asumir que el dolor del cliente se traduce rápido en venta.</li>
+        </ul>
+      </section>
+
+      <section class="card span-6">
+        <h2>3. Qué miraría antes de elegir</h2>
+        <ul>
+          <li>¿Dónde puedes conseguir datos reales en menos de 30 días?</li>
+          <li>¿Dónde puedes cobrar un piloto sin integración pesada?</li>
+          <li>¿Qué solución genera ahorro o revenue comprobable en una demo?</li>
+          <li>¿Qué producto puedes operar con AI + workflow + revisión humana?</li>
+          <li>¿Qué mercado tolera un proveedor pequeño sin exigir marca consolidada?</li>
+        </ul>
+      </section>
+
+      <section class="card span-12">
+        <h2>4. Ranking honesto de oportunidad real</h2>
+
+        <div class="rank">
+          <div class="num">1</div>
+          <div>
+            <h3>Marine Cargo Claims Document Intelligence</h3>
+            <div class="score">Tier 1 · el más fuerte para arrancar con software, datos y automatización</div>
+            <p>
+              Es el mejor equilibrio entre dolor real, especificidad, ticket razonable, automatización alta y baja dependencia de hardware.
+              Puedes construir valor claro con parsing, extracción, clasificación, recomendación y draft de settlement sin tocar “core decisioning”.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">2</div>
+          <div>
+            <h3>AI Energy Cost Optimizer for Industrial SMEs</h3>
+            <div class="score">Tier 1 · muy fuerte, pero más complejo operacionalmente de lo que parece</div>
+            <p>
+              Tiene una tesis de ahorro excelente, pero hay una diferencia entre mostrar desperdicio y realmente optimizar cargas.
+              La venta puede entrar por savings, aunque la implementación puede requerir más integración industrial y control operativo del esperado.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">3</div>
+          <div>
+            <h3>CSRD Energy & Emissions Reporting Platform</h3>
+            <div class="score">Tier 1 · buena para revenue rápido, con riesgo de volverse commodity</div>
+            <p>
+              La regulación empuja presupuesto y urgencia. Eso ayuda mucho. El problema es que esta categoría se puede llenar rápido y terminar compitiendo
+              por precio, onboarding y partnerships con contables.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">4</div>
+          <div>
+            <h3>VisualQC Food Packaging</h3>
+            <div class="score">Tier 2 · buen negocio, peor startup ligera</div>
+            <p>
+              Hay valor claro, pero no es solo software: es AI + hardware + deployment + soporte. Eso baja velocidad de escalamiento.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">5</div>
+          <div>
+            <h3>AI Textile Inspection LatAm</h3>
+            <div class="score">Tier 2 · nicho atractivo, ceiling más limitado</div>
+            <p>
+              Buena tesis regional y una entrada inteligente, pero el ticket bajo y la fragmentación del mercado dificultan construir algo muy grande rápido.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">6</div>
+          <div>
+            <h3>AI Energy Management for Cold Chain</h3>
+            <div class="score">Tier 2 · interesante si ya tienes acceso sectorial</div>
+            <p>
+              Es potente en nicho, pero el acceso al dato y la complejidad operativa hacen que no sea el mejor punto de arranque para un fundador sin red previa.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">7</div>
+          <div>
+            <h3>AI Policy Compliance Checker for Trade Credit</h3>
+            <div class="score">Tier 3 · alto ticket, pero barrera comercial alta</div>
+            <p>
+              Puede ser gran negocio más adelante, pero arrancar ahí sin reputación y referencia sólida es difícil.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">8</div>
+          <div>
+            <h3>AI Fraud Detection for Agricultural & Crop Insurance</h3>
+            <div class="score">Tier 3 · tesis interesante, ejecutabilidad temprana débil</div>
+            <p>
+              La dependencia de datos etiquetados y el acceso institucional hacen muy difícil validar rápido.
+            </p>
+          </div>
+        </div>
+
+        <div class="rank">
+          <div class="num">9</div>
+          <div>
+            <h3>AI Weld & Surface Inspection</h3>
+            <div class="score">Tier 3 · demasiado técnico y pesado para arrancar ligero</div>
+            <p>
+              Aquí no estás montando solo software: estás entrando a una disciplina industrial y de compliance con ciclo largo y mucha exigencia técnica.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <h2>5. Análisis por idea</h2>
+
+        <div class="idea">
+          <h4>1) Marine Cargo Claims AI</h4>
+          <div>
+            <span class="pill green">Recomendada</span>
+            <span class="pill blue">Altamente agentic</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Muy alta en insurers, MGAs, ajustadores, brokers especializados y operaciones marítimas.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Bueno y escalable: usage-based o SaaS por volumen.</div>
+            <div class="kv"><span class="k">Automatización AI</span>80–90% del flujo documental con human-in-the-loop.</div>
+            <div class="kv"><span class="k">Riesgo</span>Conseguir datasets reales y ganar confianza inicial.</div>
+          </div>
+          <ul>
+            <li>No requiere hardware ni despliegue físico inicial.</li>
+            <li>El pain es claro y el output es demostrable.</li>
+            <li>La mejor forma de venderlo es como triage y extracción, no como decisión automática.</li>
+          </ul>
+        </div>
+
+        <div class="idea">
+          <h4>2) Energy Optimizer for Industrial SMEs</h4>
+          <div>
+            <span class="pill green">Fuerte</span>
+            <span class="pill amber">Más compleja que lo que promete</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Alta en food, cold storage, plastics, impresión, manufactura ligera.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Interesante por SaaS + revenue share.</div>
+            <div class="kv"><span class="k">Automatización AI</span>70–85% en forecast, recomendaciones y reporting.</div>
+            <div class="kv"><span class="k">Riesgo</span>Control real de cargas e integración con sistemas existentes.</div>
+          </div>
+          <ul>
+            <li>Muy vendible si demuestras ahorro con datos históricos.</li>
+            <li>Menos simple si prometes automatización operativa total desde el inicio.</li>
+            <li>Sería más fuerte si entra primero como “waste detection + recommendation engine”.</li>
+          </ul>
+        </div>
+
+        <div class="idea">
+          <h4>3) CSRD Reporting Platform</h4>
+          <div>
+            <span class="pill blue">Regulatory pull</span>
+            <span class="pill amber">Riesgo de commoditización</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Muy alta en mid-market europeo obligado a reportar.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Bueno a corto plazo, quizá más presionado a medio plazo.</div>
+            <div class="kv"><span class="k">Automatización AI</span>60–75% si se centra en gathering, checking y report drafting.</div>
+            <div class="kv"><span class="k">Riesgo</span>Competencia creciente y presión de pricing.</div>
+          </div>
+          <ul>
+            <li>Buena idea para capturar urgencia regulatoria.</li>
+            <li>Más defendible si entra vía accounting firms o nichos industriales específicos.</li>
+            <li>Mejor como wedge vertical que como plataforma genérica de sustainability.</li>
+          </ul>
+        </div>
+
+        <div class="idea">
+          <h4>4) Food Packaging Visual QC</h4>
+          <div>
+            <span class="pill blue">Mercado real</span>
+            <span class="pill red">No es SaaS puro</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Alta en packagers y co-packers mid-market.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Bueno por línea, pero muy dependiente de despliegue.</div>
+            <div class="kv"><span class="k">Automatización AI</span>50–60%, limitada por operación física y calibración.</div>
+            <div class="kv"><span class="k">Riesgo</span>Soporte técnico, false positives, setup por SKU.</div>
+          </div>
+        </div>
+
+        <div class="idea">
+          <h4>5) Textile Inspection LatAm</h4>
+          <div>
+            <span class="pill blue">Buen nicho regional</span>
+            <span class="pill amber">Ceiling moderado</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Buena en clusters textiles, especialmente Colombia.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Moderado; requiere volumen de clientes para escalar.</div>
+            <div class="kv"><span class="k">Automatización AI</span>50–65% por fuerte dependencia de entorno físico.</div>
+            <div class="kv"><span class="k">Riesgo</span>Mercado fragmentado y tickets contenidos.</div>
+          </div>
+        </div>
+
+        <div class="idea">
+          <h4>6) Cold Chain Energy</h4>
+          <div>
+            <span class="pill blue">Nicho específico</span>
+            <span class="pill amber">Acceso sectorial importante</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Alta donde energía y compliance pesan mucho.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Bueno por cuenta, mejor en grupos multi-site.</div>
+            <div class="kv"><span class="k">Automatización AI</span>60–75% si el dato es bueno.</div>
+            <div class="kv"><span class="k">Riesgo</span>Integración, sensores, datos históricos y adopción operativa.</div>
+          </div>
+        </div>
+
+        <div class="idea">
+          <h4>7) Trade Credit Compliance</h4>
+          <div>
+            <span class="pill amber">Alto ticket</span>
+            <span class="pill red">Barreras comerciales altas</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Real, pero muy dependiente de credibilidad institucional.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Alto por cliente.</div>
+            <div class="kv"><span class="k">Automatización AI</span>65–80% en monitorización y reporting.</div>
+            <div class="kv"><span class="k">Riesgo</span>Ventas largas, validación lenta, procurement exigente.</div>
+          </div>
+        </div>
+
+        <div class="idea">
+          <h4>8) Agri Fraud Detection</h4>
+          <div>
+            <span class="pill amber">Idea potente en teoría</span>
+            <span class="pill red">Data moat difícil de conseguir</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Existe, pero muy ligada a partnerships institucionales.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Interesante si logras el acceso.</div>
+            <div class="kv"><span class="k">Automatización AI</span>Media-alta en scoring, baja en viabilidad temprana.</div>
+            <div class="kv"><span class="k">Riesgo</span>Sin datos etiquetados, no hay producto defendible.</div>
+          </div>
+        </div>
+
+        <div class="idea">
+          <h4>9) Weld Inspection</h4>
+          <div>
+            <span class="pill amber">Problema real</span>
+            <span class="pill red">Demasiado pesado para empezar</span>
+          </div>
+          <div class="kvs">
+            <div class="kv"><span class="k">Aplicabilidad</span>Existe, con fuerte incentivo de compliance.</div>
+            <div class="kv"><span class="k">Revenue potencial</span>Alto por cuenta.</div>
+            <div class="kv"><span class="k">Automatización AI</span>Media; limitada por entorno y exigencia técnica.</div>
+            <div class="kv"><span class="k">Riesgo</span>Validación industrial, precisión y barrera técnica alta.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-8">
+        <h2>6. Qué subestima el documento</h2>
+        <ul>
+          <li><strong>Acceso a datos:</strong> varias ideas asumen que conseguir muestras o históricos será relativamente directo. No suele serlo.</li>
+          <li><strong>Conversión comercial:</strong> hablar con 3–5 clientes no implica vender; en industrias reguladas o industriales la confianza pesa mucho.</li>
+          <li><strong>Implementación:</strong> visión industrial y energy optimization parecen software, pero en la práctica son software + despliegue + soporte.</li>
+          <li><strong>Moats geográficos:</strong> “LatAm está menos atendido” ayuda, pero no es una barrera estructural fuerte.</li>
+          <li><strong>Fricción operativa:</strong> una idea muy buena puede ser un mal primer negocio si exige demasiada coordinación externa.</li>
+        </ul>
+      </section>
+
+      <section class="card span-4">
+        <h2>7. Qué sí está bien visto</h2>
+        <ul>
+          <li>Buscar wedge por nicho y no por mercado masivo.</li>
+          <li>Usar pilotos pagados como señal real de demanda.</li>
+          <li>Evitar incorporar demasiado pronto.</li>
+          <li>Plantear varios modelos con pull regulatorio o ahorro directo.</li>
+          <li>Entender que AI sola no es el producto: el workflow sí lo es.</li>
+        </ul>
+      </section>
+
+      <section class="card span-12">
+        <h2>8. Potencial de automatización con agentes AI</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Idea</th>
+              <th>Automatización viable</th>
+              <th>Qué puede hacer un agente</th>
+              <th>Límite real</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Marine cargo claims</td>
+              <td>Muy alta</td>
+              <td>ingestión, extracción, clasificación, draft recommendation, alertas</td>
+              <td>decisión final y responsabilidad regulatoria</td>
+            </tr>
+            <tr>
+              <td>Energy optimizer</td>
+              <td>Alta</td>
+              <td>forecasting, anomaly detection, recomendaciones, reporting</td>
+              <td>control operativo directo sin integración robusta</td>
+            </tr>
+            <tr>
+              <td>CSRD</td>
+              <td>Media-alta</td>
+              <td>data collection, gap analysis, report drafting, checklisting</td>
+              <td>validación de datos y assurance externa</td>
+            </tr>
+            <tr>
+              <td>Vision / inspection</td>
+              <td>Media</td>
+              <td>detection, labeling assistance, QA reporting</td>
+              <td>captura física, calibración, mantenimiento y edge cases</td>
+            </tr>
+            <tr>
+              <td>Trade credit / agri fraud</td>
+              <td>Media-alta teórica</td>
+              <td>monitoring, scoring, compliance flagging</td>
+              <td>acceso a data, confianza institucional, venta lenta</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card span-6">
+        <h2>9. Recomendación directa</h2>
+        <p><strong>Si el objetivo es construir algo serio y arrancable:</strong></p>
+        <ol>
+          <li><strong>Marine cargo claims AI</strong></li>
+          <li><strong>Energy optimizer</strong>, pero empezando por recomendación y reporting, no control total</li>
+          <li><strong>CSRD tool</strong>, preferiblemente entrando por un vertical o partner channel</li>
+        </ol>
+      </section>
+
+      <section class="card span-6">
+        <h2>10. Criterio para decidir</h2>
+        <p>Elige la idea que mejor combine estas cuatro cosas:</p>
+        <ul>
+          <li>datos accesibles ahora, no en teoría;</li>
+          <li>piloto pagado posible en menos de 60 días;</li>
+          <li>output visible y comprensible para el buyer;</li>
+          <li>capacidad de automatizar parte relevante del trabajo sin exponerte a error crítico.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer">
+      Archivo HTML generado para visualización local en navegador.
+    </div>
+  </div>
+</body>
+</html>
