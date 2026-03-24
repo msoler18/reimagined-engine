@@ -355,12 +355,4 @@ Alcance 3 completo, conexión ERP, módulo de assurance de auditor, multi-idioma
 
 ---
 
-## Cómo presentar este documento
-
-1. **A dirección o negocio:** usar solo las subsecciones **“Para público no técnico”** y el **mapa de las tres ideas**.  
-2. **A ingeniería:** las tablas de subsistemas, diagramas Mermaid y modelos de datos mínimos.  
-3. **Orden sugerido de pilotos:** Marine Cargo (demo rápida con PDFs) → Energy (CSV real) → CSRD (kit + wizard cuando haya plantilla validada).
-
----
-
 *Documento unificado: tres productos, una plataforma compartida, dos niveles de lectura. Referencia cruzada con `implementation_guide.html` y el diagnóstico técnico previo.*
